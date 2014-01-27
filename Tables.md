@@ -13,4 +13,7 @@ At this point you can ask about the column names:
 
     (table-column-names *table*)
 
-Or 
+Or ask for the keyword-symbol versions:
+
+    (table-column-symbols *table*)
+
