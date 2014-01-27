@@ -100,7 +100,7 @@ There are a number of utilities available for working with typespecs; check the 
 
 Let's create an `hdf-table` with two fields "x" and "y" which are both double-float values.  To do this, we'll have to open an `hdf-file` first:
 
-    (defparameter *hdf-file* (open-hdf-file "~/test.h5"
+    (defparameter *hdf-file* (open-hdf-file "test.h5"
                                             :direction :output
                                             :if-exists :supersede
                                             :if-does-not-exist :create))
@@ -128,11 +128,11 @@ and cleanup after ourselves:
     (table-close *hdf-table*)
     (close-hdf-file *hdf-file*)
 
-After this, we have a file "~/test.h5" which we can call h5dump on (since you should have installed HDF5 already).  On my system I get nice output showing each integer from 0 to 9 along with its square root.
+After this, we have a file "test.h5" which we can call h5dump on (since you should have installed HDF5 already).  On my system I get nice output showing each integer from 0 to 9 along with its square root.
 
 Instead of explicitly opening and closing the hdf-file, it is often better to use the `with-open-hdf-file` macro like this:
 
-    (with-open-hdf-file (file "~/test.h5"
+    (with-open-hdf-file (file "test.h5"
                               :direction :output
                               :if-exists :supersede
                               :if-does-not-exist :create)
@@ -144,7 +144,7 @@ Now it's time to read the data from the table back into LISP.  To do this easily
 
     (defparameter *hdf-table-chain*
       (wrap-for-reuse
-       (open-hdf-table-chain (list "~/test.h5") "/test")))
+       (open-hdf-table-chain (list "test.h5") "/test")))
 
 We have to specify the list of file names to open in succession and the common path to the dataset in each hdf-file; the dataset path must be the same for each file in the chain.  We can again compute the average of each value as follows:
 
@@ -173,7 +173,7 @@ The other table types are all similar in their usage, and the convention for cre
 
 Now to show how compound and array fields are handled.  We'll start with creating the table and writing data to it.  To make use of `with-open-hdf-file` this will all be one code block:
 
-    (with-open-hdf-file (hdf-file "~/test.h5"
+    (with-open-hdf-file (hdf-file "test.h5"
                                   :direction :output
                                   :if-does-not-exist :create
                                   :if-exists :supersede)
@@ -198,7 +198,7 @@ There is slight inconvenience to using arrays in that you cannot use the `#(...)
 
 Let's compute some things using this table:
 
-    (let ((table (open-hdf-table-chain (list "~/test.h5")
+    (let ((table (open-hdf-table-chain (list "test.h5")
                                        "/test"))
           (array-sum 0)
           (array-count 0)
