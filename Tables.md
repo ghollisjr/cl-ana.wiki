@@ -194,3 +194,5 @@ There is an assumption that prior to calling `table-load-next-row` the current r
 Once you have defined these methods, you can use `table-reduce`, `do-table`, and `table-push-fields` just as with the table types already provided.
 
 In the case of typed-tables, if you want to extend typed-table your job is slightly easier.  The only methods you have to define are the open/create/close functions and `table-load-next-row` or `table-commit-row`, as the get/set-field functions are automatically defined.  The catch is that you have to store row data as a foreign object; the pointer to this object is a slot in `typed-table`.  This means that you have to correctly allocate/free space.  This is made easier by `typespec-foreign-alloc` which allocates space given a typespec and the number of objects of this typespec you wish to allocate, whereas `foreign-free` as provided by CFFI is sufficient for freeing the space.
+
+[Next: Histograms](http://github.com/ghollisjr/cl-ana/wiki/Histograms)
