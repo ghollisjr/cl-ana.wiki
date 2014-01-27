@@ -1,5 +1,7 @@
 Tables are an abstraction of datasets analogous to a database: rows of fields (which rightly confuses anyone familiar with farming).
 
+# Plist example
+
 Let's create a simple `plist-table` to play with:
 
     (require 'cl-ana)
@@ -38,12 +40,14 @@ To demonstrate the way you typically analyze data in a table, let's compute the 
 
 The `row-index` argument is a symbol which will have the row number bound to it during each iteration of the loop, and `*table*` is the table being looped over.
 
-Notice that we were able to refer directly to x and y in the table body.  This is a feature of `do-table`.  The second argument to `do-table` is a list of field names to be active during the loop over the table.  Alternatively, if you wanted something other than `x` to store the value of field "X", you could do this:
+Notice that we were able to refer directly to `x` and `y` in the table body.  This is a feature of `do-table`.  The second argument to `do-table` is a list of field names to be active during the loop over the table; the "lispified" symbol versions of these names (replace spaces & '_' with '-' and convert to symbol) are then available in the loop body taking the appropriate values for each row.  Alternatively, if you wanted something other than `x` to store the value of field "X", you could do this:
 
     (do-table (row-index *table*)
         ((x "X")
          "Y")
       ...)
+
+# Multiple passes over a table
 
 After we ran the first example, if you wanted to make a second pass over the table, it won't work; in fact, in this case we'll get a division by zero error since `x-count` and `y-count` are both zero due to the loop body never getting executed.  To remedy this, there's a way to open any table so that each time it's read in completion it can be re-read again: `wrap-for-reuse`.
 
@@ -66,6 +70,75 @@ and then we can pass this value to whatever type-specific table functions we nee
 You've already been exposed to the `plist-table`, which is mostly useful for small datasets easily contained in memory.  The full list of table types supported out-of-the-box are:
 
 * **hdf-table**: Uses HDF5 datasets for storing the table data.  Since HDF5 stores type information in the dataset, this means you can read datasets from files and have the data automatically converted into LISP data types without having to know about the underlying structure.
-* **ntuple-table**: Uses ntuples as provided by GSL and (I believe) used by [PAW](http://paw.web.cern.ch/paw/).  ntuples do not store type information in the data files, so you'll have to keep track of them manually if you decide to/are forced to use them.
-* **csv-table**: Allows read-write of datasets using Comma Separated Value files (CSVs).  For data types which print themselves in a form which `read` understands, you don't have to keep track of the field types in order to have values automatically converted into LISP equivalents.  Otherwise there will most likely be an error upon attempting to read the data; more work on this in the future.
+* **hdf-table-chain**: A chain of hdf-tables which is supposed to contain datasets of the same type, but split across multiple files.  hdf-table-chains are read-only.
+* **ntuple-table**: Uses ntuples as provided by GSL and used by [PAW](http://paw.web.cern.ch/paw/).  ntuples do not (as far as I know) store type information in the data files, so you'll have to keep track of them manually if you decide to/are forced to use them.
+* **csv-table**: Allows read-write of datasets using Comma Separated Value files (CSVs).  For data types which print themselves in a form which `read` understands, you don't have to keep track of the field types in order to have values automatically converted into LISP equivalents.  Otherwise there will most likely be an error upon attempting to read the data; more work on this in the future.  Strings are handled appropriately as long as it does not start with a reader macro.
 * **plist-table**: Useful for in-memory datasets and testing, but not ideal for much else.
+* **table-chain**: An abstraction for accessing multiple tables containing portions of the same dataset distributed across multiple files.  The tables going into the chain can be of any type of table which has been defined already or by the user.  The disadvantage is that it is not easy to get data about the table which requires knowledge of what specific type the table is.  Of course if you're distributing data in different types of tables then you probably don't care about this anyway, and otherwise you can assume the type of table from the start.
+
+`hdf-table` and `ntuple-table` are both instances of `typed-table`, which is important only in that when you create typed-tables you have to specify what the types of the fields are.  Types are specified using a `typespec`.
+
+# Typespecs
+
+Typespecs are a general way of specifying types of data, useful for converting data to be used in, say, C routines.  They are necessary for using typed-tables such as hdf-tables and ntuple-tables.  There are three basic kinds of typespecs:
+
+1. Basic types understood by CFFI and denoted by symbols, which include `:int`, `:char`, `:float`, etc.
+2. Array typespecs to denote multidimensional arrays of data.  The format for an array typespec is a list starting with `:array`: `(:array element-type rank dimension-sizes)` where `element-type` is another typespec denoting the element type for the array, `rank` is the number of dimensions the array has, and `dimension-sizes` is a list of integers denoting the size of the array in each dimension.
+3. Compound typespecs to denote compound data types, also known as structures.  The format for a compound typespec is a list starting with `:compound`: `(:compound field-name-specs)` where `field-name-specs` is an alist mapping the structure field names (as strings) to the typespec of each field.
+
+## Examples
+
+* Double-float value ==> `:double`
+* 1-D Array of 5 short integers ==> `'(:array :short 1 (5))`
+* Struct containing two integer fields `x` and `y` ==> `'(:compound (("x" . :int) ("y" . :int)))`
+
+# Using typed-tables
+
+As an example, let's create an `hdf-table` with two fields "x" and "y" which are both double-float values.  To do this, we'll have to open an `hdf-file` first:
+
+    (defparameter *hdf-file* (open-hdf-file "test.h5"
+                                            :direction :output
+                                            :if-exists :supersede
+                                            :if-does-not-exist :create))
+
+The options for `open-hdf-file` are analogous for the LISP function `open` intentionally, and `open-hdf-file` supports all the options and behavior of `open` (as much as I have tested).  Now that we have an open `hdf-file`, we can create an `hdf-table` for writing:
+
+    (defparameter *hdf-table*
+      (create-hdf-table *hdf-file* "/test"
+                        '(("x" . :double)
+                          ("y" . :double))))
+
+The arguments to `create-hdf-table` are an hdf-file, the path inside of the hdf-file to place the table (it's an HDF5 thing, use `mkgroup` to create new groups/directories inside the file), and an alist mapping field names to their typespecs.
+
+Now that we've created the table, let's write some random gibberish in there:
+
+    (loop
+      for i below 10
+      do (let ((double-i (float i 0d0)))
+           (table-push-fields *hdf-table*
+             (x double-i)
+             (y (sqrt double-i)))))
+
+and cleanup after ourselves:
+
+    (table-close *hdf-table*)
+    (close-hdf-file *hdf-file*)
+
+After this, we have a file "test.h5" which we can call h5dump on (since you should have installed HDF5 already).  On my system I get nice output showing each integer from 0 to 9 along with its square root.
+
+Instead of explicitly opening and closing the hdf-file, it is often better to use the `with-open-hdf-file` macro like this:
+
+    (with-open-hdf-file (file "test.h5"
+                              :direction :output
+                              :if-exists :supersede
+                              :if-does-not-exist :create)
+      <do stuff with file>...)
+
+The body of the `with-open-hdf-file` expression will be executed with `file` being bound to a freshly created hdf-file and closed after the body executes.  One can also use `:direction :input` to allow for cleanly reading data from an hdf-file, though for reasons I'll show this is actually seldom necessary.
+
+Now it's time to read the data from the table back into LISP.  To do this easily, we'll make use of the `hdf-table-chain` table type.
+
+    (defparameter *hdf-table-chain*
+      (open-hdf-table-chain (list "test.h5") "/test"))
+
+We have to specify the list of file names to open in succession and the common path to the dataset in each hdf-file.
