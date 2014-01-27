@@ -8,3 +8,4 @@ Table of Contents:
 * [Installation](http://github.com/ghollisjr/cl-ana/wiki/Installation)
 * [Tables](http://github.com/ghollisjr/cl-ana/wiki/Tables)
 * [Histograms](http://github.com/ghollisjr/cl-ana/wiki/Histograms)
+* [Fitting](http://github.com/ghollisjr/cl-ana/wiki/Fitting)
