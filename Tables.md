@@ -83,20 +83,24 @@ You've already been exposed to the `plist-table`, which is mostly useful for sma
 Typespecs are a general way of specifying types of data, useful for converting data to be used in, say, C routines.  They are necessary for using typed-tables such as hdf-tables and ntuple-tables.  There are three basic kinds of typespecs:
 
 1. Basic types understood by CFFI and denoted by symbols, which include `:int`, `:char`, `:float`, etc.
-2. Array typespecs to denote multidimensional arrays of data.  The format for an array typespec is a list starting with `:array`: `(:array element-type rank dimension-sizes)` where `element-type` is another typespec denoting the element type for the array, `rank` is the number of dimensions the array has, and `dimension-sizes` is a list of integers denoting the size of the array in each dimension.
+2. Array typespecs to denote multidimensional arrays of data.  The format for an array typespec is a list starting with `:array`: `(:array element-type dim-size1 dim-size2 ...)` where `element-type` is another typespec denoting the element type for the array and each `dim-sizeX` is an integer denoting the size of the array in each dimension.
 3. Compound typespecs to denote compound data types, also known as structures.  The format for a compound typespec is a list starting with `:compound`: `(:compound field-name-specs)` where `field-name-specs` is an alist mapping the structure field names (as strings) to the typespec of each field.
 
 ## Examples
 
 * Double-float value ==> `:double`
-* 1-D Array of 5 short integers ==> `'(:array :short 1 (5))`
+* 1-D Array of 5 short integers ==> `'(:array :short 5)`
 * Struct containing two integer fields `x` and `y` ==> `'(:compound (("x" . :int) ("y" . :int)))`
+
+There are a number of utilities available for working with typespecs; check the package file for typespec to see the full list of utilities.
 
 # Using typed-tables
 
-As an example, let's create an `hdf-table` with two fields "x" and "y" which are both double-float values.  To do this, we'll have to open an `hdf-file` first:
+## Simple example
 
-    (defparameter *hdf-file* (open-hdf-file "test.h5"
+Let's create an `hdf-table` with two fields "x" and "y" which are both double-float values.  To do this, we'll have to open an `hdf-file` first:
+
+    (defparameter *hdf-file* (open-hdf-file "~/test.h5"
                                             :direction :output
                                             :if-exists :supersede
                                             :if-does-not-exist :create))
@@ -124,11 +128,11 @@ and cleanup after ourselves:
     (table-close *hdf-table*)
     (close-hdf-file *hdf-file*)
 
-After this, we have a file "test.h5" which we can call h5dump on (since you should have installed HDF5 already).  On my system I get nice output showing each integer from 0 to 9 along with its square root.
+After this, we have a file "~/test.h5" which we can call h5dump on (since you should have installed HDF5 already).  On my system I get nice output showing each integer from 0 to 9 along with its square root.
 
 Instead of explicitly opening and closing the hdf-file, it is often better to use the `with-open-hdf-file` macro like this:
 
-    (with-open-hdf-file (file "test.h5"
+    (with-open-hdf-file (file "~/test.h5"
                               :direction :output
                               :if-exists :supersede
                               :if-does-not-exist :create)
@@ -140,7 +144,7 @@ Now it's time to read the data from the table back into LISP.  To do this easily
 
     (defparameter *hdf-table-chain*
       (wrap-for-reuse
-       (open-hdf-table-chain (list "test.h5") "/test")))
+       (open-hdf-table-chain (list "~/test.h5") "/test")))
 
 We have to specify the list of file names to open in succession and the common path to the dataset in each hdf-file; the dataset path must be the same for each file in the chain.  We can again compute the average of each value as follows:
 
@@ -165,6 +169,53 @@ Finally, to cleanup:
 
 The other table types are all similar in their usage, and the convention for creating/opening tables is that there are two functions for some table type `table-type`: `create-table-type` and `open-table-type`.  Use the LISP function `describe` to see the documentation for these various table types to learn more about their usage, etc.
 
+## More complicated example
+
+Now to show how compound and array fields are handled.  We'll start with creating the table and writing data to it.  To make use of `with-open-hdf-file` this will all be one code block:
+
+    (with-open-hdf-file (hdf-file "~/test.h5"
+                                  :direction :output
+                                  :if-does-not-exist :create
+                                  :if-exists :supersede)
+      (let ((hdf-table (create-hdf-table hdf-file "/test"
+                                         '(("struct" . (:compound ("x" . :double)
+                                                                  ("y" . :double)))
+                                           ("array" . (:array :double 5))))))
+        (loop
+           for i from 1 below 10
+           do (let ((i (float i 0d0)))
+                (table-push-fields hdf-table
+                  (struct (list :x i
+                                :y (expt i 1.5d0)))
+                  (array (vector i i i i i)))))
+        (table-close hdf-table)))
+
+When writing to a field which is itself a compound type, we represent this with a plist.  If you want to use an actual structure for the computation for efficiency reasons, there is the useful function `object->plist` from clos-utils which converts a structure into a plist.
+
+Arrays are represented with tensors (covered more later on).  Tensors solve the problem of multidimensional LISP arrays not having a recursive structure; this makes them difficult to write algorithms for.  Tensors on the other hand do have recursive structure; e.g. a 2-D array as a tensor is a list of lists, or vector of vectors, or even a list of vectors.
+
+There is slight inconvenience to using arrays in that you cannot use the `#(...)` reader macro to represent vectors; you have to use the `vector` function.  (This seems to be due to the reader macro being interpreted during/before macro expansion; I may be able to fix it in the future, but probably not.)  You are not required to use vectors to represent foreign arrays; any tensor works.
+
+Let's compute some things using this table:
+
+    (let ((table (open-hdf-table-chain (list "~/test.h5")
+                                       "/test"))
+          (array-sum 0)
+          (array-count 0)
+          (x-sum 0)
+          (x-count 0))
+      (do-table (row-index table)
+          ("struct"
+           "array")
+        (incf array-sum array)
+        (incf array-count)
+        (incf x-sum (getf struct :x))
+        (incf x-count))
+      (list (/ array-sum
+               array-count)
+            (/ x-sum
+               x-count)))
+    ==> 
 # Functionally reading from tables
 
 So far we have only used `do-table` to read from tables, but there is another useful way to analyze the contents of a table when one needs to programmatically specify the field names: the function `table-reduce`.  The usage for `table-reduce` is well documented via `describe`, but in short it takes as arguments the table, the field names to activate, and a function which takes as a first argument the state of the computation and the rest of the arguments being the field values in the order they were given to `table-reduce`.  The state value is taken from the last value returned by the function reducing the table, and can be given an initial value via keyword argument `:initial-value`.  This is useful for doing things like accumulating lists from the data, or counting rows meeting certain criteria, etc.
@@ -173,9 +224,29 @@ So far we have only used `do-table` to read from tables, but there is another us
 
 `do-table` can handle a `declare` statement at the top of the loop body, as well as specifying a type for the `row-index` variable.  To specify the row-index type, simply give a list of the row-index variable symbol and the type instead of just the row-index variable symbol.  To specify the types of the fields being accessed from the table, you can refer to them directly in a declare statement at the top of the loop body.
 
+Let's do this for our first compute-the-mean example:
+
+    (let ((x-count 0)
+          (x-sum 0)
+          (y-count 0)
+          (y-sum 0))
+      (do-table (row-index *hdf-table-chain*)
+          ("x"
+           "y")
+        (declare (fixnum x)
+                 (fixnum y))
+        (incf x-count)
+        (incf x-sum x)
+        (incf y-count)
+        (incf y-sum y))
+      (list (/ x-sum x-count)
+            (/ y-sum y-count)))
+
+For large datasets these optimizations can have a significant impact on performance.
+
 # Adding new kinds of tables
 
-To add a new kind of table, all you have to do is define two methods for each way the table can be accessed in addition to the creation/opening functions and the `table-close` generic function which cleans up after the table; e.g. if you only want to read from a table, then you only have to define 2 methods, an open function and a method on `table-close`.
+To add a new kind of table, all you have to do is define two methods for each way the table can be accessed in addition to the creation/opening functions and the `table-close` generic function which cleans up after the table; e.g. if you only want to read from a table, then you only have to define 2 methods for reading, an open function and a method on `table-close` (4 total)
 
 If you don't have to clean up after your table, then the default method on `table-close` is sufficient.
 
