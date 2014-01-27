@@ -5,5 +5,6 @@ Throughout the tutorial I use`this formatting for code`.  Also, if I write an ex
 
 Table of Contents:
 
-* [Installation](https://github.com/ghollisjr/cl-ana/wiki/Installation)
-* [Tables](https://github.com/ghollisjr/cl-ana/wiki/Tables)
+* [Installation](http://github.com/ghollisjr/cl-ana/wiki/Installation)
+* [Tables](http://github.com/ghollisjr/cl-ana/wiki/Tables)
+* [Histograms](http://github.com/ghollisjr/cl-ana/wiki/Histograms)
