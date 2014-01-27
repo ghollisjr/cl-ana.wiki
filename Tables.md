@@ -118,10 +118,10 @@ Now that we've created the table, let's write some random gibberish in there:
 
     (loop
       for i below 10
-      do (let ((double-i (float i 0d0)))
+      do (let ((i (float i 0d0)))
            (table-push-fields *hdf-table*
-             (x double-i)
-             (y (sqrt double-i)))))
+             (x i)
+             (y (sqrt i)))))
 
 and cleanup after ourselves:
 
