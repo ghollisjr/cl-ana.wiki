@@ -32,7 +32,7 @@ To define your own function for fitting, you must define a LISP function which t
 
 As an example:
 
-    (defun sinusiodal-fit (params x)
+    (defun sinusoidal-fit (params x)
       (destructuring-bind (A omega phi)
         (* A
            (sin (+ (* omega x)
