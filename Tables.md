@@ -136,7 +136,7 @@ Instead of explicitly opening and closing the hdf-file, it is often better to us
 
 The body of the `with-open-hdf-file` expression will be executed with `file` being bound to a freshly created hdf-file and closed after the body executes.  One can also use `:direction :input` to allow for cleanly reading data from an hdf-file, though for reasons I'll show this is actually seldom necessary.
 
-Now it's time to read the data from the table back into LISP.  To do this easily, we'll make use of the `hdf-table-chain` table type.
+Now it's time to read the data from the table back into LISP.  To do this easily, we'll make use of the `hdf-table-chain` table type:
 
     (defparameter *hdf-table-chain*
       (open-hdf-table-chain (list "test.h5") "/test"))
