@@ -215,7 +215,10 @@ Let's compute some things using this table:
                array-count)
             (/ x-sum
                x-count)))
-    ==> 
+    ==> (#(5.0 5.0 5.0 5.0 5.0) 5.0)
+
+Notice how we were able to compute the average of a vector without any special treatment; this is one of the benefits the generic math & tensor sublibraries provide.
+
 # Functionally reading from tables
 
 So far we have only used `do-table` to read from tables, but there is another useful way to analyze the contents of a table when one needs to programmatically specify the field names: the function `table-reduce`.  The usage for `table-reduce` is well documented via `describe`, but in short it takes as arguments the table, the field names to activate, and a function which takes as a first argument the state of the computation and the rest of the arguments being the field values in the order they were given to `table-reduce`.  The state value is taken from the last value returned by the function reducing the table, and can be given an initial value via keyword argument `:initial-value`.  This is useful for doing things like accumulating lists from the data, or counting rows meeting certain criteria, etc.
