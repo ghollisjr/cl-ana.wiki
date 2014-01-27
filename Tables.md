@@ -139,6 +139,58 @@ The body of the `with-open-hdf-file` expression will be executed with `file` bei
 Now it's time to read the data from the table back into LISP.  To do this easily, we'll make use of the `hdf-table-chain` table type:
 
     (defparameter *hdf-table-chain*
-      (open-hdf-table-chain (list "test.h5") "/test"))
+      (wrap-for-reuse
+       (open-hdf-table-chain (list "test.h5") "/test")))
 
-We have to specify the list of file names to open in succession and the common path to the dataset in each hdf-file.
+We have to specify the list of file names to open in succession and the common path to the dataset in each hdf-file; the dataset path must be the same for each file in the chain.  We can again compute the average of each value as follows:
+
+    (let ((x-count 0)
+          (x-sum 0)
+          (y-count 0)
+          (y-sum 0))
+      (do-table (row-index *hdf-table-chain*)
+          ("x"
+           "y")
+        (incf x-count)
+        (incf x-sum x)
+        (incf y-count)
+        (incf y-sum y))
+      (list (/ x-sum x-count)
+            (/ y-sum y-count)))
+    ==> (4.5 1.930600052603572)
+
+Finally, to cleanup:
+
+    (table-close *hdf-table-chain*)
+
+The other table types are all similar in their usage, and the convention for creating/opening tables is that there are two functions for some table type `table-type`: `create-table-type` and `open-table-type`.  Use the LISP function `describe` to see the documentation for these various table types to learn more about their usage, etc.
+
+# Functionally reading from tables
+
+So far we have only used `do-table` to read from tables, but there is another useful way to analyze the contents of a table when one needs to programmatically specify the field names: the function `table-reduce`.  The usage for `table-reduce` is well documented via `describe`, but in short it takes as arguments the table, the field names to activate, and a function which takes as a first argument the state of the computation and the rest of the arguments being the field values in the order they were given to `table-reduce`.  The state value is taken from the last value returned by the function reducing the table, and can be given an initial value via keyword argument `:initial-value`.  This is useful for doing things like accumulating lists from the data, or counting rows meeting certain criteria, etc.
+
+# Optimization
+
+`do-table` can handle a `declare` statement at the top of the loop body, as well as specifying a type for the `row-index` variable.  To specify the row-index type, simply give a list of the row-index variable symbol and the type instead of just the row-index variable symbol.  To specify the types of the fields being accessed from the table, you can refer to them directly in a declare statement at the top of the loop body.
+
+# Adding new kinds of tables
+
+To add a new kind of table, all you have to do is define two methods for each way the table can be accessed in addition to the creation/opening functions and the `table-close` generic function which cleans up after the table; e.g. if you only want to read from a table, then you only have to define 2 methods, an open function and a method on `table-close`.
+
+If you don't have to clean up after your table, then the default method on `table-close` is sufficient.
+
+The model for writing is that each table has a row which can be written to and then committed to the table once all the field values are set appropriately.  The appropriate generic functions are:
+
+* `table-set-field`: Sets the field value in the current row.
+* `table-commit-row`: Commits the current row to the table and readies the next row for writing if necessary.
+
+The model for reading data from the table is similar to the model for writing: There is a current row being read from, and each field in this row can be accessed.  The appropriate methods are:
+
+* `table-get-field`: Gets the field value from the current row.
+* `table-load-next-row`: Loads the next row for reading.
+
+There is an assumption that prior to calling `table-load-next-row` the current row is undefined, so it is generally bad to call `table-get-field` before `table-load-next-row` has been called.
+
+Once you have defined these methods, you can use `table-reduce`, `do-table`, and `table-push-fields` just as with the table types already provided.
+
+In the case of typed-tables, if you want to extend typed-table your job is slightly easier.  The only methods you have to define are the open/create/close functions and `table-load-next-row` or `table-commit-row`, as the get/set-field functions are automatically defined.  The catch is that you have to store row data as a foreign object; the pointer to this object is a slot in `typed-table`.  This means that you have to correctly allocate/free space.  This is made easier by `typespec-foreign-alloc` which allocates space given a typespec and the number of objects of this typespec you wish to allocate, whereas `foreign-free` as provided by CFFI is sufficient for freeing the space.
