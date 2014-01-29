@@ -77,3 +77,5 @@ Arithmetic functions are defined only for contiguous histograms at the moment; t
 # Planned operations
 
 To support more complicated techniques more conveniently, I'm planning operations such as splitting a histogram into a list of histograms based on the content of the histogram.  This sort of technique combined with `tensor-map` (basically just recursive mapping) could allow for nested splittings to be easily handled, though this is still in the works; I'll update the wiki when appropriate.
+
+[Next: Fitting](http://github.com/ghollisjr/cl-ana/wiki/Fitting)
