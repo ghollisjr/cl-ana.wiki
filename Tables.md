@@ -269,4 +269,8 @@ Once you have defined these methods, you can use `table-reduce`, `do-table`, and
 
 In the case of typed-tables, if you want to extend typed-table your job is slightly easier.  The only methods you have to define are the open/create/close functions and `table-load-next-row` or `table-commit-row`, as the get/set-field functions are automatically defined.  The catch is that you have to store row data as a foreign object; the pointer to this object is a slot in `typed-table`.  This means that you have to correctly allocate/free space.  This is made easier by `typespec-foreign-alloc` which allocates space given a typespec and the number of objects of this typespec you wish to allocate, whereas `foreign-free` as provided by CFFI is sufficient for freeing the space.
 
+# Future plans
+
+It would be nice to have even more of the low-level details abstracted away from tables; I'm imagining a sort of programmable spreadsheet.  At the moment what's provided is doing the job however, so I'm not sure when that would happen.
+
 [Next: Histograms](http://github.com/ghollisjr/cl-ana/wiki/Histograms)
