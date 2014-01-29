@@ -233,7 +233,7 @@ Let's do this for our first compute-the-mean example:
           (x-sum 0)
           (y-count 0)
           (y-sum 0))
-      (do-table (row-index *hdf-table-chain*)
+      (do-table ((row-index fixnum) *hdf-table-chain*)
           ("x"
            "y")
         (declare (fixnum x)
