@@ -14,7 +14,7 @@ Histograms are created via the `make-contiguous-hist` and `make-sparse-hist` fun
                :empty-bin-value 0d0
                :default-increment 1))
 
-creates a 2-D contiguous histogram where the empty bins have the value 0d0 and inserting a value into the histogram defaults to adding 1 to the bin value.
+creates a 2-D contiguous histogram where the empty bins have the value 0d0 and inserting a value into the histogram defaults to adding 1 to the bin value.  It is important to give each dimension/axis all four properties (name, low, high, nbins).
 
 To fill the histogram with data, we use `hist-insert`:
 
@@ -40,7 +40,9 @@ We can also integrate over a portion of an axis; let's integrate over the "y" ax
     (defparameter *y-subrange-hist*
       (hist-integrate *contiguous-hist* (list "y" -3d0 3d0)))
 
-When choosing a subrange to integrate on you give the axis index/name, the lower bound, and the upper bound as a list in that order.  If you wish to integrate over the entire allowed range on the axis, simply give the index/name of the axis.  `hist-integrate` also takes any number of axes to integrate over.  Note that projection does not support subranges, though you can achieve the same effect by combining projection with `filter`.
+When choosing a subrange to integrate on you give the axis name, the lower bound, and the upper bound as a list in that order.  If you wish to integrate over the entire allowed range on the axis, simply give the name of the axis.  `hist-integrate` also takes any number of axes to integrate over.  Note that projection does not support subranges, though you can achieve the same effect by combining projection with `hist-filter` described below.
+
+Also: If you integrate over the entire dimensionality of the histogram, the result will be the total integral of the histogram.  This value is also available via the `hist-total-integral` function, and provides a way to see how many samples your histogram contains.
 
 # Functional interface: `map` and `filter`
 
@@ -60,18 +62,18 @@ We can achieve the same effect of integration over a subrange by first filtering
 
 Notice the use of `&allow-other-keys` here.  For histograms with many axes this saves you the trouble of including the ones you don't care about.  This example results in the same histogram as done originally via integration over a subrange (though slightly less efficient for contiguous histograms).
 
+# Plotting sneak peek
+
 We'll cover plotting, fitting, etc. later, but as a demo,
 
     (quick-draw *contiguous-hist*)
 
 shows the way 2-D histograms are plotted.
 
-Arithmetic functions are defined only for contiguous histograms at the moment; this may change in the near future.  Addition, subtraction, multiplication, and division are defined.
+# Arithmetic
 
-Also, functional access to histograms is provided via `hist-map` and `hist-filter`.
+Arithmetic functions are defined only for contiguous histograms at the moment; this may change in the near future.  Addition, subtraction, multiplication, and division are defined as per the `generic-math` facilities.  Thus you just use the functions `+`, `-`, `*`, `/`, etc. as you would for anything else.
 
-`hist-map` is the basis for `hist-filter` and also allows for reduction.  `hist-map` takes as arguments a mapping function and the histogram.  The mapping function is applied to each bin (value and center), and should take as the first argument the bin value/count and the rest being the bin center values.  The return value of the mapping function is filled into the resulting histogram when non-nil, otherwise nothing is filled for that bin.  The return value of `hist-map` is a new histogram with the mapped values as the bin values.
+# Planned operations
 
-`hist-filter` takes the same arguments, but the return value is only checked to see if it is non-nil; if so the bin value is kept in the new histogram.
-
-Reduction can be accomplished by using a closure and always returning nil from the mapped function.
+To support more complicated techniques more conveniently, I'm planning operations such as splitting a histogram into a list of histograms based on the content of the histogram.  This sort of technique combined with `tensor-map` (basically just recursive mapping) could allow for nested splittings to be easily handled, though this is still in the works; I'll update the wiki when appropriate.
