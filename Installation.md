@@ -8,7 +8,7 @@ If you're on GNU/Linux, chances are SBCL will do fine; I use it for my own data 
 
 ## Short version: Use quicklisp
 
-(When cl-ana is accepted into quicklisp, you'll be able to do this.)
+(By next release of quicklisp, you'll be able to do this.)
 
 First install the following:
 
