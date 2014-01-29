@@ -17,7 +17,6 @@ cl-ana depends on the following libraries on top of whatever implementation of L
 * [iterate](http://common-lisp.net/project/iterate/)
 * [cl-csv](https://github.com/AccelerationNet/cl-csv)
 * [gnuplot](http://www.gnuplot.info/)
-* [gnuplot_i](http://ndevilla.free.fr/gnuplot/)
 * [external-program] (http://github.com/sellout/external-program/wiki/API)
 
 The LISP library dependencies GSLL, Alexandria, iterate, and cl-csv can all be easily installed via [quicklisp](http://www.quicklisp.org/beta/).  The order of dependency installation should be (along with LISP commands for installing via quicklisp):
