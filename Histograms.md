@@ -26,7 +26,7 @@ To fill the histogram with data, we use `hist-insert`:
 
 To see the contents of the histogram you have two choices: `hist-bin-values` and `map->alist`.  (Though in this case 10,000 bins may be a bit too much to take in; feel free to try though.)  `hist-bin-values` returns each bin as a list starting with the bin count/value and followed by the bin centers for each dimension (i.e. the coordinates for the bin centers).  `map->alist` is a generic function for converting things which act like mathematical mappings into an alist mapping the independent values to the dependent ones.  In the case of histograms, this means mapping the bin centers as a list to the bin count.
 
-## Projection & integration
+# Projection & integration
 
 Histograms support integration over one or more axes/subranges of axes as well as projection onto some of the histogram's dimensions.  For our example histogram, it has two dimensions "x" and "y", so let's project the histogram onto the "x" axis:
 
