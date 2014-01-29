@@ -70,6 +70,20 @@ We'll cover plotting, fitting, etc. later, but as a demo,
 
 shows the way 2-D histograms are plotted.
 
+# Loading/saving histograms with files
+
+Histograms can be written-to and read-from hdf-files via `write-histogram` and `read-histogram`.
+
+As an example of writing a histogram `hist` to hdf-file `file` to path in the file `path`:
+
+    (write-histogram hist file path)
+
+And reading:
+
+    (read-histogram file path)
+
+The only difference being that `write-histogram` needs the histogram as an argument.  Note that the path has to be already available in the hdf-file; you can use `hdf-mkgroup` to create groups within an hdf-file.
+
 # Arithmetic
 
 Arithmetic functions are defined only for contiguous histograms at the moment; this may change in the near future.  Addition, subtraction, multiplication, and division are defined as per the `generic-math` facilities.  Thus you just use the functions `+`, `-`, `*`, `/`, etc. as you would for anything else.
