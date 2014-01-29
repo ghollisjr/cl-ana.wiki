@@ -24,7 +24,7 @@ Now we create a sample of data to fit:
 
 The function `polynomial` evaluates to a polynomial of arbitrary order.  The order is inferred from the number of coefficients given as a list for the first argument; the coefficients are assumed to start from 0th order (i.e. constant term).  When used with `fit`, the initial parameter guess list is used to give the number of parameters `polynomial` (or whatever function you use) takes.  Thus, in this case 2 parameters means a linear function.
 
-Calling `fit` yields 5 values, all described fully via `(describe #'fit)`.  The first value is the fitted function which has the fit parameters fixed to the best-fit results, in this case a linear polynomial.  The guess given needs to be relatively close to the actual best-fit values, but the fit algorithm is fairly robust.
+Calling `fit` yields 5 values, all described fully via `(describe #'fit)`.  The first value is the fitted function which has the fit parameters fixed to the best-fit results.  The initial parameter guess needs to be somewhat close to the actual best-fit values, though the fit algorithm is very robust.
 
 # Custom fit functions
 
