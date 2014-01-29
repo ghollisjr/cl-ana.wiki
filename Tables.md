@@ -194,7 +194,7 @@ When writing to a field which is itself a compound type, we represent this with 
 
 Arrays are represented with tensors (covered more later on).  Tensors solve the problem of multidimensional LISP arrays not having a recursive structure; this makes them difficult to write algorithms for.  Tensors on the other hand do have recursive structure; e.g. a 2-D array as a tensor is a list of lists, or vector of vectors, or even a list of vectors.
 
-There is slight inconvenience to using arrays in that you cannot use the `#(...)` reader macro to represent vectors; you have to use the `vector` function.  (This seems to be due to the reader macro being interpreted during/before macro expansion; I may be able to fix it in the future, but probably not.)  You are not required to use vectors to represent foreign arrays; any tensor works.
+There is slight inconvenience to using arrays in that you cannot use the `#(...)` reader macro to represent vectors; you have to use the `vector` function.  (This seems to be due to the reader macro being interpreted during/before macro expansion; I may be able to fix it in the future, but probably not.)  You are not required to use vectors to represent foreign arrays; any sequences work, though vectors are often the best choice.
 
 Let's compute some things using this table:
 
