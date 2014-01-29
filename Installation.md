@@ -15,21 +15,23 @@ cl-ana depends on the following libraries on top of whatever implementation of L
 * [GSLL](http://common-lisp.net/projects/gsll/)
 * [Alexandria](http://common-lisp.net/project/alexandria/)
 * [iterate](http://common-lisp.net/project/iterate/)
+* [antik](http://www.common-lisp.net/project/antik/)
 * [cl-csv](https://github.com/AccelerationNet/cl-csv)
 * [gnuplot](http://www.gnuplot.info/)
 * [external-program] (http://github.com/sellout/external-program)
 
-The LISP library dependencies GSLL, Alexandria, iterate, and cl-csv can all be easily installed via [quicklisp](http://www.quicklisp.org/beta/).  The order of dependency installation should be (along with LISP commands for installing via quicklisp):
+The LISP library dependencies GSLL, Alexandria, iterate, antik, and cl-csv can all be easily installed via [quicklisp](http://www.quicklisp.org/beta/).  The order of dependency installation should be (along with LISP commands for installing via quicklisp):
 
-1. HDF5
-2. GSL
-3. gnuplot
-4. external-program `(ql:quickload "external-program")`
-5. CFFI             `(ql:quickload "cffi")`
-6. Alexandria       `(ql:quickload "alexandria")`
-7. GSLL             `(ql:quickload "gsll")`
-8. iterate          `(ql:quickload "iterate")`
-9. cl-csv           `(ql:quickload "cl-csv")`
+1.  HDF5
+2.  GSL
+3.  gnuplot
+4.  external-program `(ql:quickload "external-program")`
+5.  CFFI             `(ql:quickload "cffi")`
+6.  Alexandria       `(ql:quickload "alexandria")`
+7.  GSLL             `(ql:quickload "gsll")`
+8.  iterate          `(ql:quickload "iterate")`
+9.  antik            `(ql:quickload "antik")`
+10. cl-csv           `(ql:quickload "cl-csv")`
 
 # Installing cl-ana
 
