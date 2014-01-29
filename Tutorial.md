@@ -10,4 +10,4 @@ Table of Contents:
 * [Histograms](http://github.com/ghollisjr/cl-ana/wiki/Histograms)
 * [Fitting](http://github.com/ghollisjr/cl-ana/wiki/Fitting)
 * [Plotting](http://github.com/ghollisjr/cl-ana/wiki/Plotting)
-* [Generic Math](http://github.com/ghollisjr/cl-ana/wiki/GenericMath)
+* [Generic Math](http://github.com/ghollisjr/cl-ana/wiki/Generic-Math)
