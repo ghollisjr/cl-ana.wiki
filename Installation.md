@@ -8,7 +8,14 @@ If you're on GNU/Linux, chances are SBCL will do fine; I use it for my own data 
 
 ## Short version: Use quicklisp
 
-After installing HDF5 and gnuplot, all you have to do is run this in your favorite LISP implementation:
+First install the following:
+
+* [quicklisp](http://www.quicklisp.org/beta/)
+* [HDF5](http://www.hdfgroup.org/HDF5/)
+* [GSL](http://www.gnu.org/software/gsl/)
+* [gnuplot](http://www.gnuplot.info/)
+
+Then all you have to do is run this in your favorite LISP implementation:
 
 `(ql:quickload "cl-ana")`
 
