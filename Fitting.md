@@ -30,6 +30,8 @@ Calling `fit` yields 5 values, all described fully via `(describe #'fit)`.  The 
 
 To define your own function for fitting, you must define a LISP function which takes a parameter list as the first argument and then another single argument representing the independent data value from the data set.  This does not need to be a number, it can be anything at all.  The last constraint is that the function must return a double-float value; this is how the underlying algorithm works, but one can still fit vector-valued functions by way of returning the norm squared.
 
+As a tip you can use lists/vectors to represent multidimensional independent variables; as long as the function you're trying to fit takes the parameter list, another single argument and returns a double-float value you're ok.
+
 As an example:
 
     (defun sinusoidal-fit (params x)
