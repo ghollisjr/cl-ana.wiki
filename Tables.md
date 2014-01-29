@@ -112,7 +112,7 @@ The options for `open-hdf-file` are analogous for the LISP function `open` inten
                         '(("x" . :double)
                           ("y" . :double))))
 
-The arguments to `create-hdf-table` are an hdf-file, the path inside of the hdf-file to place the table (it's an HDF5 thing, use `mkgroup` to create new groups/directories inside the file), and an alist mapping field names to their typespecs.
+The arguments to `create-hdf-table` are an hdf-file, the path inside of the hdf-file to place the table (it's an HDF5 thing, use `hdf-mkgroup` to create new groups/directories inside the file), and an alist mapping field names to their typespecs.
 
 Now that we've created the table, let's write some random gibberish in there:
 
