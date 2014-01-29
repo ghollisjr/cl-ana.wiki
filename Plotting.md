@@ -120,4 +120,4 @@ The options should be fairly self explanatory; they are all well documented in t
 * `:layout` refers to the heightxwidth of the page in terms of plots and is a cons pair
 * `:scale` refers to the amount of scaling to apply to the plots that make up the page
 
-[Next: Generic Math](http://github.com/ghollisjr/cl-ana/wiki/GenericMath)
+[Next: Generic Math](http://github.com/ghollisjr/cl-ana/wiki/Generic-Math)
