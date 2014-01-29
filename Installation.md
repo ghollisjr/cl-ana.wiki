@@ -6,6 +6,16 @@ If you're on GNU/Linux, chances are SBCL will do fine; I use it for my own data 
 
 # Dependencies
 
+## Short version: Use quicklisp
+
+After installing HDF5 and gnuplot, all you have to do is run this in your favorite LISP implementation:
+
+`(ql:quickload "cl-ana")`
+
+and quicklisp automatically downloads cl-ana and all its LISP dependencies.
+
+## Long version (non-quicklisp)
+
 cl-ana depends on the following libraries on top of whatever implementation of LISP you decide:
 
 * [ASDF](http://www.cliki.net/asdf)
