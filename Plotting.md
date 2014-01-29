@@ -111,3 +111,13 @@ This would get tedious quickly if more than a couple of examples were used, so w
     (draw *page*)
 
 The `draw` function is the function responsible for sending a page to its gnuplot session.  As you can see the structure of the plot is actually somewhat visible due to the markup language-look of indented LISP code.  This is only necessary for more involved plots however.
+
+The options should be fairly self explanatory; they are all well documented in the source code but as general rules:
+
+* `:style` refers to the type of line/color used to draw the line
+* `:title` names the object appropriately for legends, titles, etc.
+* `:color` directly selects the color of the line, and uses whatever values gnuplot understands
+* `:layout` refers to the heightxwidth of the page in terms of plots and is a cons pair
+* `:scale` refers to the amount of scaling to apply to the plots that make up the page
+
+[Next: Generic Math](http://github.com/ghollisjr/cl-ana/wiki/GenericMath)
