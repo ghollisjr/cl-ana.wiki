@@ -21,7 +21,7 @@ Then all you have to do is run this in your favorite LISP implementation:
 
 and quicklisp automatically downloads cl-ana and all its LISP dependencies.
 
-## Long version (non-quicklisp)
+## Long version (semi-non-quicklisp)
 
 cl-ana depends on the following libraries on top of whatever implementation of LISP you decide:
 
