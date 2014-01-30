@@ -79,7 +79,7 @@ One can implement the physicist's idea of contraction by using a metric tensor a
                        (cons (tensor-contract (list
                                                 (cons *four-vector* 0)
                                                 (cons *metric-tensor* 0)))
-                           0)))
+                             0)))
     ==> 2
 
 This example is made trivial by the lorentz sublibrary, but one special note is the `function->tensor` function.  It takes a function and a list of sizes (along with keyword optional arguments) and generates a nested sequence having the value of the function at each of the possible index-list values.
