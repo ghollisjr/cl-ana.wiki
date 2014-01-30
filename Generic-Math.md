@@ -83,3 +83,7 @@ One can implement the physicist's idea of contraction by using a metric tensor a
     ==> 2
 
 This example is made trivial by the lorentz sublibrary, but one special note is the `function->tensor` function.  It takes a function and a list of sizes (along with keyword optional arguments) and generates a nested sequence having the value of the function at each of the possible index-list values.
+
+# TODO
+
+How awesome would it be to have algebraic manipulation?  And once you define algebraic types/operations you automatically get to use the tensor library with them.  I don't have much experience with writing computer algebra systems, but the guys over at [maxima](http://maxima.sourceforge.net/) do, so I may try to borrow some of their code (it's GPL too).
