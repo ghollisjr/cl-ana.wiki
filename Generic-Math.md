@@ -10,10 +10,12 @@ generic-math is used as the framework for tensor, error-propogation, quantity, a
 
 # Tensors
 
-Tensor may not be the best name for these objects as there is no built-in concept of covariance/contravariance, but this can be added by the user manually.  There are two ways to create tensor objects:
+Tensors as used in this project are not exactly the same thing as tensors from math/physics.  There is no necessity to talk about covariant/contravariant indices, etc.  However: These can be enforced by the user, and the tensor library tries to make this easy to understand and use.  There are two ways to create tensor objects:
 
 1. Use LISP sequences/nested sequences directly, i.e. `'((1 2) (3 4))` is a 4x4 tensor.
 2. Use `make-tensor` to automatically create the sequence/nested sequence.
+
+Rectangular tensors (tensors which have the same size in each dimension no matter where) are safe to use with all tensor functions; non-rectangular ones are only safe to use with `tensor-ref` and `tensor-map` as the fancier operations only make sense for rectangular tensors.
 
 Since the first choice is straight forward, we'll show an example of `make-tensor`:
 
@@ -35,4 +37,49 @@ This can eliminate the need for looping/mapping over sequences quite often.  As 
 
     (+ '((1 2) (3 4))
        '(1 2 3))
-    ==> 
+    ==> ((2 3) (5 6))
+
+This happens for because
+
+1. `tensor-map` treats non-sequence values as tensors of arbitrary depth with the same value everywhere, i.e., referencing a non-sequence always returns the object being referenced no matter how many (or no) indices are applied.
+2. `tensor-map` only maps over indices allowed by the shortest sequence argument.  For example: `(tensor-map #'+ (list 1 2 3) (list 1 2)) ==> (2 4)`.
+
+These properties mean that `tensor-map` can be used on any structure of nested sequences.
+
+## Contraction
+
+`tensor-contract` simultaneously contracts any number of tensors along a single index from each tensor; if you're confused, see http://en.wikipedia.org/wiki/Tensor_contraction (and potentially be more confused).  Contraction generalizes both vector dot products and matrix multiplication; as such there is a minimal linear algebra sublibrary in cl-ana.
+
+Example:
+
+    (defparameter *mata* '((1 2)
+                           (3 4)))
+    (defparameter *matb* '((5 6)
+                           (7 8)))
+    (tensor-contract (list
+                       (cons *mata* 1)
+                       (cons *matb* 0)))
+    ==> #(#(19 22) #(43 50))
+
+which is just the nested vector form of the matrix multiple of `*mata*` and `*matb*`.
+
+One can implement the physicist's idea of contraction by using a metric tensor along with contraction (it doesn't have to be this ugly, just define your own specific functions to make this nicer):
+
+    (defparameter *metric-tensor*
+      (function->tensor (list 4 4)
+                        (lambda (mu nu)
+                          (if (= mu nu)
+                              (if (zerop mu)
+                                  1
+                                  -1)
+                              0))))
+    (defparameter *four-vector* '(4 1 2 3))
+    (tensor-contract (list
+                       (cons *four-vector* 0)
+                       (cons (tensor-contract (list
+                                                (cons *four-vector* 0)
+                                                (cons *metric-tensor* 0)))
+                           0)))
+    ==> 2
+
+This example is made trivial by the lorentz sublibrary, but one special note is the `function->tensor` function.  It takes a function and a list of sizes (along with keyword optional arguments) and generates a nested sequence having the value of the function at each of the possible index-list values.
