@@ -47,6 +47,6 @@ One can also fit against histograms; in this case the independent value being pa
 
 # Adding new types to be fitted against
 
-Allowing `fit` to be used for your own custom object type is as simple as defining a method on `map->alist`, which simply returns an alist mapping independent values to dependent ones.  For histograms this is already provided in the manner described above.  `map->alist` is describe fully via `(describe #'map->alist)`.
+Allowing `fit` to be used for your own custom object type is as simple as defining a method on `map->alist`, which simply returns an alist mapping independent values to dependent ones.  For histograms this is already provided in the manner described above.  `map->alist` is described fully via `(describe #'map->alist)`.
 
 [Next: Plotting](https://github.com/ghollisjr/cl-ana/wiki/Plotting)
