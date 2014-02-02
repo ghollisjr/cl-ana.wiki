@@ -36,6 +36,7 @@ As an example:
 
     (defun sinusoidal-fit (params x)
       (destructuring-bind (A omega phi)
+          params
         (* A
            (sin (+ (* omega x)
                    phi)))))
