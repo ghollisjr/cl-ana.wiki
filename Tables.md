@@ -94,6 +94,10 @@ Typespecs are a general way of specifying types of data, useful for converting d
 
 There are a number of utilities available for working with typespecs; check the package file for typespec to see the full list of utilities.
 
+## Strings
+
+Strings are a tough spot when interfacing LISP and C-like systems.  The best solution currently is to use a character array which is long enough to store whatever strings you're interested in, along with an integer value which states the length of the character array which is significant (so that all strings don't have to have the same length).  Then you can use the function `char-vector->string` to convert the array & significant length into a LISP string.  You can use whatever method you want to achieve this, e.g. compound types; for another example see the serialization/histogram.lisp file.
+
 # Using typed-tables
 
 ## Simple example
