@@ -53,7 +53,7 @@ There is also the option to not specify the columns at all, passing `()` as the 
         ()
       ...)
 
-This is possible but runs slightly (around 16% in my testing) longer when doing so.  I may be able to remove this inefficiency at some point, but it appears to be due to compiler optimizations when the columns are specified at compile time (hurrah macros!).
+This is possible but runs slightly (around 16% in my testing) longer when doing so.  I may be able to remove this inefficiency at some point, but it appears to be due to compiler optimizations when the columns are specified at compile time (hurrah macros!).  You also will not be able to add a `declare` statement at the top of the loop body when doing this, but all other features are safe to use, e.g. referring to the lispified-symbol versions of the column/field names.
 
 # Multiple passes over a table
 
