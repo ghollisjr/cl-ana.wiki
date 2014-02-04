@@ -47,6 +47,14 @@ Notice that we were able to refer directly to `x` and `y` in the table body.  Th
          "Y")
       ...)
 
+There is also the option to not specify the columns at all, passing `()` as the column-selection list:
+
+    (do-table (row-index *table*)
+        ()
+      ...)
+
+This is possible but runs slightly (around 16% in my testing) longer when doing so.  I may be able to remove this inefficiency at some point, but it appears to be due to compiler optimizations when the columns are specified at compile time (hurrah macros!).
+
 # Multiple passes over a table
 
 After we ran the first example, if you wanted to make a second pass over the table, it won't work; in fact, in this case we'll get a division by zero error since `x-count` and `y-count` are both zero due to the loop body never getting executed.  To remedy this, there's a way to open any table so that each time it's read in completion it can be re-read again: `wrap-for-reuse`.
