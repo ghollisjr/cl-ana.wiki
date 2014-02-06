@@ -11,14 +11,14 @@ Let's create a simple `plist-table` to play with:
                           (:x 2 :y 4)
                           (:x 3 :y 9))))
 
-At this point you can ask about the column names:
+At this point you can ask about the field names:
 
-    (table-column-names *table*)
+    (table-field-names *table*)
     ==> ("X" "Y")
 
 Or ask for the keyword-symbol versions:
 
-    (table-column-symbols *table*)
+    (table-field-symbols *table*)
     ==> (:X :Y)
 
 To demonstrate the way you typically analyze data in a table, let's compute the mean of `x` and `y` in the table:
@@ -47,13 +47,13 @@ Notice that we were able to refer directly to `x` and `y` in the table body.  Th
          "Y")
       ...)
 
-There is also the option to not specify the columns at all, passing `()` as the column-selection list:
+There is also the option to not specify the fields at all, passing `()` as the field-selection list:
 
     (do-table (row-index *table*)
         ()
       ...)
 
-This is possible but runs slightly (around 16% in my testing) longer when doing so.  I may be able to remove this inefficiency at some point, but it appears to be due to compiler optimizations when the columns are specified at compile time (hurrah macros!).  You also will not be able to add a `declare` statement at the top of the loop body when doing this, but all other features are safe to use, e.g. referring to the lispified-symbol versions of the column/field names.
+This is possible but runs slightly (around 16% in my testing) longer when doing so.  I may be able to remove this inefficiency at some point, but it appears to be due to compiler optimizations when the fields are specified at compile time (hurrah macros!).  You also will not be able to add a `declare` statement at the top of the loop body when doing this, but all other features are safe to use, e.g. referring to the lispified-symbol versions of the field names.
 
 # Multiple passes over a table
 
