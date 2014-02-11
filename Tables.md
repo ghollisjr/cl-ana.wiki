@@ -43,7 +43,7 @@ The `row-index` argument is a symbol which will have the row number bound to it 
 Notice that we were able to refer directly to `x` and `y` in the table body.  This is a feature of `do-table`.  The second argument to `do-table` is a list of field names to be active during the loop over the table; the "lispified" symbol versions of these names (replace spaces & '_' with '-' and convert to symbol) are then available in the loop body taking the appropriate values for each row.  Alternatively, if you wanted something other than `x` to store the value of field "X", you could do this:
 
     (do-table (row-index *table*)
-        ((x "X")
+        ((other-than-x "X")
          "Y")
       ...)
 
