@@ -40,10 +40,10 @@ To demonstrate the way you typically analyze data in a table, let's compute the 
 
 The `row-index` argument is a symbol which will have the row number bound to it during each iteration of the loop, and `*table*` is the table being looped over.
 
-Notice that we were able to refer directly to `x` and `y` in the table body.  This is a feature of `do-table`.  The second argument to `do-table` is a list of field names to be active during the loop over the table; the "lispified" symbol versions of these names (replace spaces & '_' with '-' and convert to symbol) are then available in the loop body taking the appropriate values for each row.  Alternatively, if you wanted something other than `x` to store the value of field "X", you could do this:
+Notice that we were able to refer directly to `x` and `y` in the table body.  This is a feature of `do-table`.  The second argument to `do-table` is a list of field names to be active during the loop over the table; the "lispified" symbol versions of these names (replace spaces & '_' with '-' and convert to symbol) are then available in the loop body taking the appropriate values for each row.  Alternatively, if you wanted something other than `x` to store the value of field "X", say, `var`, you could do this:
 
     (do-table (row-index *table*)
-        ((other-than-x "X")
+        ((var "X")
          "Y")
       ...)
 
