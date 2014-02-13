@@ -6,7 +6,7 @@ If you're on GNU/Linux, chances are SBCL will do fine; I use it for my own data 
 
 # Dependencies
 
-## Short version: Use quicklisp
+### Short version: Use quicklisp
 
 First install the following:
 
@@ -21,7 +21,7 @@ Then all you have to do is run this in your favorite LISP implementation:
 
 and quicklisp automatically downloads cl-ana and all its LISP dependencies.
 
-## Long version (Don't do this, it's scary and there are monsters)
+### Long version (Don't do this, it's scary and there are monsters)
 
 cl-ana depends on the following libraries on top of whatever implementation of LISP you decide:
 
