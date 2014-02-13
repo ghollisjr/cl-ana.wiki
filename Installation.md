@@ -8,8 +8,6 @@ If you're on GNU/Linux, chances are SBCL will do fine; I use it for my own data 
 
 ## Short version: Use quicklisp
 
-(By next release of quicklisp, you'll be able to do this.)
-
 First install the following:
 
 * [quicklisp](http://www.quicklisp.org/beta/)
@@ -23,7 +21,7 @@ Then all you have to do is run this in your favorite LISP implementation:
 
 and quicklisp automatically downloads cl-ana and all its LISP dependencies.
 
-## Long version (semi-non-quicklisp)
+## Long version (Don't do this, it's scary and there are monsters)
 
 cl-ana depends on the following libraries on top of whatever implementation of LISP you decide:
 
