@@ -1,15 +1,63 @@
 Plots are generating using gnuplot.  The structure of the `plotting` sublibrary tries to mirror that of gnuplot itself, minus a few things that were deemed redundant.
 
+# Quick example
+
+As a primer, here's how you would draw a sine function:
+
+    (draw #'sin)
+
+Or as a string formula:
+
+    (draw "sin(x)")
+
+Or maybe alongside its sister:
+
+    (draw (lines #'sin #'cos))
+
+Maybe with some titles:
+
+    (draw (lines (list #'sin :title "sine")
+                 (list #'cos :title "cosine")))
+
+Or on separate plots inside a single page:
+
+    (draw (list (plot2d (list (line #'sin :title "sine")))
+                (plot2d (list (line #'cos :title "cosine")))))
+
+Finally we can save this to file:
+
+    (draw (list (plot2d (list (line #'sin :title "sine")))
+                (plot2d (list (line #'cos :title "cosine"))))
+          :terminal (png-term)
+          :output "sinusoids.png")
+
+# Plotting structure
+
+Various types are used to (mostly) mirror gnuplot's own structure.  These are then passed to functions for drawing or building compound plotting objects.
+
 The structure is as follows:
 
 * Pages are made of plots
 * Plots are made of lines
 * Lines are the basic elements you draw, e.g. a collection of data points, a smooth curve, etc.
 
-There are two ways to deal with the `plotting` library:
+A page is generated from the `page` function, which takes a list of plots and keyword arguments corresponding to the initargs for a page object.
 
-1. Specify each page, plot, and line explicitly.  This gives you the most control over what's shown.  You can use the generic function `make-line` to specify what types of lines/options should be used to plot various types of objects.  This also allows you to create pages programmatically prior to plotting, which can sometimes be useful.
-2. Use `quick-draw` and `quick-multidraw` to immediately create plotting objects and send them to a gnuplot session.  You can still select axis titles, etc. but you lose the ability to set some options.
+A plot2d (2-d only plots) is generated from the `plot2d` function, which takes a list of lines and keyword arguments corresponding to the initargs for a plot2d object.
+
+A line is generated from the `line` generic function which takes an object and generates an appropriate line object from this in addition to keyword arguments which are different for each type of object given (which corresponds to the type of line created).  Additionally it is possible to quickly create a list of line objects using the `lines` function which applies `line` to each object, optionally taking a list of the object followed by keyword options for each object (explained further below).
+
+There is a single function for creating plots: `draw`.  `draw` takes as its first argument an object to draw, but has different keyword options as the remaining arguments which depend on what type of object you have given it.  The specific variants are:
+
+* **first argument --> lambda list**
+* page --> no remaining arguments
+* plot2d --> page initargs
+* list of plot2d's --> same as plot2d
+* line --> page-args plot-args, where page-args and plot-args are plists containing settings for the page and plot
+* list of lines --> same as line
+* any other object type --> page-args, plot-args, and line-args which are all plists containing settings for the page, plot, and line object constructed from the object.
+
+(below is due for updating, I'll fix it today)
 
 There is also a question as to how to manage gnuplot sessions, and it is caused by gnuplot's lack of multiple active pages.  If you want each page you draw to be interactive, then you must have a separate gnuplot session for each page.  This can be expensive if you have a few dozen pages you want to look at.  So as a compromise I've included a global variable `*gnuplot-single-session*`.  Set this variable to `t` if you want a single gnuplot session to draw all your pages (the cheaper way); the default is set to `nil` so that each page is interactive.  If you want to free the space/unclutter old pages, `restart-gnuplot-sessions` kills all spawned gnuplot sessions and starts a fresh one.
 
