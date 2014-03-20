@@ -134,6 +134,6 @@ The `ps-term` and `eps-term` functions work similarly, though with different ava
 
 The easiest way to allow plotting of arbitrary LISP objects by simply defining methods on `line` returning a `data-line` object which is a sample of the LISP object.  This works for 2-D objects; 3-D objects are not yet supported but in principle will be supported by the `plot3d` plot type.
 
-Also: The source code doesn't bite; it's actually a straight forward implementation: gnuplot commands are generated and sent to a running gnuplot instance.  Everything is sent via a pipe; there are no temporary outpupt files etc. so it is easy to extend/modify behavior.
+Also: The source code doesn't bite; it's actually a straight forward implementation: gnuplot commands are generated and sent to a running gnuplot instance.  Everything is sent via a pipe; there are no temporary output files etc. so it is easy to extend/modify behavior.
 
 [Next: Generic Math](http://github.com/ghollisjr/cl-ana/wiki/Generic-Math)
