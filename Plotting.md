@@ -97,7 +97,7 @@ The `:x-range` and `:y-range` options take cons pairs with the format `(cons low
 You can also plot histograms:
 
     (defparameter *hist*
-     (make-contiguous-hist '((:name "x" :low -3d0 :high 3d0 :nbins 100))))
+      (make-contiguous-hist '((:name "x" :low -3d0 :high 3d0 :nbins 100))))
     (loop
       for i below 10000
       do (hist-insert *hist* (list (alexandria:gaussian-random -3d0 3d0))))
