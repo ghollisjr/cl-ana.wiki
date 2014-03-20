@@ -15,7 +15,7 @@ LISP functions are sampled; we can change the sampling and plotting range:
           :plot-args (list :x-range (cons 0 (* 2 pi))
                            :y-range (cons -1 1)))
 
-Any function which takes a floating point argument and returns a real value can be plotted.  Or we can plot this as a string formula:
+Any function which takes a floating point argument and returns a real value can be plotted (including anonymous functions, very handy).  Or we can plot this as a string formula:
 
     (draw "sin(x)")
 
