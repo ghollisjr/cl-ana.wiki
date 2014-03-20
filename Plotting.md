@@ -72,7 +72,7 @@ There is a single function for creating plots: `draw`.  `draw` takes as its firs
 
 ### Gnuplot session management
 
-There is also a question as to how to manage gnuplot sessions, and it is caused by gnuplot's lack of multiple active pages.  If you want each page you draw to be interactive, then you must have a separate gnuplot session for each page.  This can be expensive if you have a few dozen pages you want to look at.  So as a compromise I've included a global variable `*gnuplot-single-session*`.  Set this variable to `t` if you want a single gnuplot session to draw all your pages (the cheaper way); the default is set to `nil` so that each page is interactive.  If you want to free the space/unclutter old pages, `restart-gnuplot-sessions` kills all spawned gnuplot sessions and starts a fresh one.
+There is also a question as to how to manage gnuplot sessions, and it is caused by gnuplot's lack of multiple active pages.  If you want each page you draw to be interactive, then you must have a separate gnuplot session for each page.  This can be expensive if you have a few dozen pages you want to look at.  So as a compromise I've included a global variable `*gnuplot-single-session*`.  Set this variable to `nil` if you want each page to have its own gnuplot session (the expensive way); the default is set to `t` (the cheaper way).  If you want to free the space/unclutter old pages, `restart-gnuplot-sessions` kills all spawned gnuplot sessions and starts a fresh one.  This is necessary when using the expensive method since there is no nice way to kill the gnuplot session once you're done with a page.
 
 # More `draw` examples
 
