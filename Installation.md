@@ -21,6 +21,8 @@ Then all you have to do is run this in your favorite LISP implementation:
 
 and quicklisp automatically downloads cl-ana and all its LISP dependencies.
 
+It may be that the quicklisp version is not up to date with the lastest version of cl-ana; in this case, one can use quicklisp to install cl-ana the first time, and as long as there are no new dependencies you can just download the newest source and place it somewhere ASDF knows about on your system, possibly removing the quicklisp version of cl-ana if necessary.
+
 ### Long version (Don't do this, it's scary and there are monsters)
 
 cl-ana depends on the following libraries on top of whatever implementation of LISP you decide:
