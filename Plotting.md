@@ -31,18 +31,18 @@ The `lines` function is used for conveniently generating a list of line objects.
 Or on separate plots inside a single page:
 
     (draw
-      (page
-        (list (plot2d (list (line #'sin :title "sine")))
-              (plot2d (list (line #'cos :title "cosine"))))))
+     (page
+      (list (plot2d (list (line #'sin :title "sine")))
+            (plot2d (list (line #'cos :title "cosine"))))))
 
 Finally we can save this to file:
 
     (draw
-      (page
-        (list (plot2d (list (line #'sin :title "sine")))
-              (plot2d (list (line #'cos :title "cosine"))))
-        :terminal (png-term)
-        :output "sinusoids.png"))
+     (page
+      (list (plot2d (list (line #'sin :title "sine")))
+            (plot2d (list (line #'cos :title "cosine"))))
+      :terminal (png-term)
+      :output "sinusoids.png"))
 
 As you can see, there are methods for `draw` defined for a page, plot or line, so one only has to wrap what one's plotting as necessary to yield a single page, plot or line object; if a method on `line` is defined for your object, you can use it directly, as is the case for LISP functions, formulaic strings, alists, and histograms.
 
@@ -97,7 +97,7 @@ The `:x-range` and `:y-range` options take cons pairs with the format `(cons low
 You can also plot histograms:
 
     (defparameter *hist*
-      (make-contiguous-hist '((:name "x" :low -3d0 :high 3d0 :nbins 100))))
+     (make-contiguous-hist '((:name "x" :low -3d0 :high 3d0 :nbins 100))))
     (loop
       for i below 10000
       do (hist-insert *hist* (list (alexandria:gaussian-random -3d0 3d0))))
