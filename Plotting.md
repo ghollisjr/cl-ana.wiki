@@ -21,15 +21,19 @@ Maybe with some titles:
 
 Or on separate plots inside a single page:
 
-    (draw (list (plot2d (list (line #'sin :title "sine")))
-                (plot2d (list (line #'cos :title "cosine")))))
+    (draw
+      (page
+        (list (plot2d (list (line #'sin :title "sine")))
+              (plot2d (list (line #'cos :title "cosine"))))))
 
 Finally we can save this to file:
 
-    (draw (list (plot2d (list (line #'sin :title "sine")))
-                (plot2d (list (line #'cos :title "cosine"))))
-          :terminal (png-term)
-          :output "sinusoids.png")
+    (draw
+      (page
+        (list (plot2d (list (line #'sin :title "sine")))
+              (plot2d (list (line #'cos :title "cosine"))))
+        :terminal (png-term)
+        :output "sinusoids.png"))
 
 # Plotting structure
 
