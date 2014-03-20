@@ -21,12 +21,12 @@ Any function which takes a floating point argument and returns a real value can 
 
 Or alongside its sister:
 
-    (draw (lines #'sin #'cos))
+    (draw (plot2d (lines #'sin #'cos)))
 
-Maybe with some titles:
+The `lines` function is used for conveniently generating a list of line objects.  Maybe we add some titles:
 
-    (draw (lines (list #'sin :title "sine")
-                 (list #'cos :title "cosine")))
+    (draw (plot2d (lines (list #'sin :title "sine")
+                         (list #'cos :title "cosine"))))
 
 Or on separate plots inside a single page:
 
@@ -43,6 +43,8 @@ Finally we can save this to file:
               (plot2d (list (line #'cos :title "cosine"))))
         :terminal (png-term)
         :output "sinusoids.png"))
+
+As you can see, there are methods for `draw` defined for a page, plot or line, so one only has to wrap what one's plotting as necessary to yield a single page, plot or line object; if a method on `line` is defined for your object, you can use it directly, as is the case for LISP functions, formulaic strings, alists, and histograms.
 
 # Plotting structure
 
