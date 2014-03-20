@@ -1,4 +1,4 @@
-Plots are generating using gnuplot.  The structure of the `plotting` sublibrary tries to mirror that of gnuplot itself, minus a few things that were deemed redundant.
+Plots are generating using gnuplot.  The structure of the `plotting` sublibrary tries to mirror that of gnuplot itself, minus a few things that were deemed redundant.  Names of properties, etc. are almost always taken directly from gnuplot.
 
 # Quick example
 
@@ -6,11 +6,11 @@ As a primer, here's how you would draw a sine function:
 
     (draw #'sin)
 
-Or as a string formula:
+Any function which takes a floating point argument and returns a real value can be plotted.  Or we can plot this as a string formula:
 
     (draw "sin(x)")
 
-Or maybe alongside its sister:
+Or alongside its sister:
 
     (draw (lines #'sin #'cos))
 
@@ -49,47 +49,35 @@ A line is generated from the `line` generic function which takes an object and g
 
 There is a single function for creating plots: `draw`.  `draw` takes as its first argument an object to draw, but has different keyword options as the remaining arguments which depend on what type of object you have given it.  The specific variants are:
 
-* **first argument --> lambda list**
+* **first argument --> remaining arguments**
 * page --> no remaining arguments
 * plot2d --> page initargs
-* list of plot2d's --> same as plot2d
 * line --> page-args plot-args, where page-args and plot-args are plists containing settings for the page and plot
-* list of lines --> same as line
 * any other object type --> page-args, plot-args, and line-args which are all plists containing settings for the page, plot, and line object constructed from the object.
 
-(below is due for updating, I'll fix it today)
+### Gnuplot session management
 
 There is also a question as to how to manage gnuplot sessions, and it is caused by gnuplot's lack of multiple active pages.  If you want each page you draw to be interactive, then you must have a separate gnuplot session for each page.  This can be expensive if you have a few dozen pages you want to look at.  So as a compromise I've included a global variable `*gnuplot-single-session*`.  Set this variable to `t` if you want a single gnuplot session to draw all your pages (the cheaper way); the default is set to `nil` so that each page is interactive.  If you want to free the space/unclutter old pages, `restart-gnuplot-sessions` kills all spawned gnuplot sessions and starts a fresh one.
 
-# `quick-draw` and `quick-multidraw`
-
-Let's start with a very simple plot:
-
-    (quick-draw "sin(x)")
-
-This plots a simple sinusoid.  You can use formulae in the form of strings as a function of "x" to pass to `quick-draw` and `quick-multidraw`.
-
-You can also pass a LISP function:
-
-    (quick-draw (lambda (x) (sin x)))
-
-Plotting LISP functions requires sampling, so there are the `:lower-bounds`, `:upper-bounds`, and `:samples` options for plotting functions if the defaults aren't suitable (these options are passed to `make-line` so they are available there as well).
+# More `draw` examples
 
 Data samples as alists are plotted as scatter plots:
 
-    (quick-draw '((1 . 3)
-                  (2 . 2)
-                  (3 . 1)))
+    (draw '((1 . 3)
+            (2 . 2)
+            (3 . 1)))
 
 The edge points are a little hard to see, so we can change the axis ranges:
 
-    (quick-draw '((1 . 3)
-                  (2 . 2)
-                  (3 . 1))
-                :x-range '(0 . 4)
-                :y-range '(0 . 4))
+    (draw '((1 . 3)
+            (2 . 2)
+            (3 . 1))
+            :plot-args '(:x-range (0 . 4)
+                         :y-range (0 . 4)))
 
 The `:x-range` and `:y-range` options take cons pairs with the format `(cons low high)`.
+
+`draw`ing objects or lines allows the `:page-args` and `:plot-args` for option plists; for objects their is also the `:line-args` argument.
 
 You can also plot histograms:
 
@@ -98,74 +86,39 @@ You can also plot histograms:
     (loop
       for i below 10000
       do (hist-insert *hist* (list (alexandria:gaussian-random -3d0 3d0))))
-    (quick-draw *hist*)
+    (draw *hist*)
 
-1-D histograms are plotted with boxes; if you want to plot a histogram using points, just call `map->alist` on the histogram inside the call to `quick-draw`:
+1-D histograms are plotted with boxes; if you want to plot a histogram using points, just call `map->alist` on the histogram inside the call to `draw`:
 
-    (quick-draw (map->alist *hist*))
+    (draw (map->alist *hist*))
 
-2-D histograms are plotted with a color map on the z-axis like we saw before during the histogram section; there is currently no way to visualize error bars on 2-D histogram plots.  Another feature I really want but don't see a way to implement is the ability to re-scale/zoom on the z-axis for 2-D histogram plots.  It may be possible if it were done with the 3-D plotting utilities, but I'm not sure.
+2-D histograms are plotted with a color map on the z-axis like we saw before during the histogram section; there is currently no way to visualize error bars on 2-D histogram plots.  Another feature I really want but don't see a way to implement is the ability to interactively re-scale/zoom on the z-axis for 2-D histogram plots.  It may be possible if it were done with the 3-D plotting utilities, but I'm not sure.
 
-Sometimes we want to give labels to axes, titles to plots, etc.  We can do this with the `:x-title`, `:y-title`, `:plot-title`, and `:page-title` options.  `:x-title` and `:y-title` do what they sound like: name the x and y axes.  The distinction between `:plot-title` and `:page-title` is that the page title is not always visible in the visual of the plotted objects; sometimes it's part of the window frame border.  So `:plot-title` is used for the internal title for the entire plot.
+Sometimes we want to give labels to axes, titles to plots, etc.  In general, titles are specified by using the `:title` option for the object.  For plots, there are also the `:x-title` and `:y-title` options.  `:x-title` and `:y-title` do what they sound like: name the x and y axes.  For pages there is also the `:shown-title` option which places a visible title for the page; `:title` is used for e.g. the window title of a page but depends on the terminal type being used.
 
-`quick-multidraw` is like `quick-draw`, but you can place multiple lines on the same plot.
+# Terminal types and rendering images of plots
+
+Choosing which terminal type a page should use is done via the `:terminal` initarg; the default terminal type used is `wxt`.  Setting the output is done via the `:output` initarg; this is used for e.g. the path to the output file for postscript and PNG filess.
+
+## PNG terminal
+
+The `png-term` function is used for generating a string to send as the `:terminal` argument; all options from the gnuplot webpage are supported and should be fairly easy to figure out; the source code is simple as well.
 
 Example:
 
-    (quick-multidraw '(("cos(x)")
-                       ("sin(x)"))
+    (draw (lambda (x) (* x x))
+          :line-args (list :title "Parabola" :color "blue")
+          :page-args (list :terminal (png-term :size (cons 800 600))
+                           :output "parabola.png"))
 
-The first argument to `quick-multidraw` is a list of object-specs.  Each object-spec is just a list of arguments to pass directly to `make-line`, so whatever arguments are available to your specific object are available to `quick-multidraw`.  This makes `quick-multidraw` slightly more general than `quick-draw`, so you may find yourself using `quick-multidraw` even for single line plots.
+generates an 800x600 PNG file "parabola.png".
 
-# Explicit page/plot/line handling
+The `ps-term` and `eps-term` functions work similarly, though with different available keyword arguments.
 
-This would get tedious quickly if more than a couple of examples were used, so we'll keep it simple:
+# Extending plot capabilities
 
-    (defparameter *page*
-      (make-instance
-       'page
-       :title "Just a couple plots"
-       :layout (cons 1 2)
-       :dimensions (cons 1300 600)
-       :scale (cons 1 1)
-       :plots
-       (list (make-instance
-              'plot2d
-              :title "Plot 1"
-              :x-range (cons -1 1)
-              :y-range (cons -2 2)
-              :lines
-              (list (make-instance
-                     'analytic-line
-                     :title "Sine function"
-                     :fn-string "sin(x)"
-                     :color "blue")
-                    (make-instance
-                     'analytic-line
-                     :title "Cosine function"
-                     :fn-string "cos(x)")))
-             (make-instance
-              'plot2d
-              :title "Plot 2"
-              :lines
-              (list (make-instance
-                     'data-line
-                     :title "Some data"
-                     :style "points"
-                     :data (list (cons 1 1)
-                                 (cons 2 2)
-                                 (cons 3 3)
-                                 (cons 4 4))))))))
-    (draw *page*)
+The easiest way to allow plotting of arbitrary LISP objects by simply defining methods on `line` returning a `data-line` object which is a sample of the LISP object.  This works for 2-D objects; 3-D objects are not yet supported but in principle will be supported by the `plot3d` plot type.
 
-The `draw` function is the function responsible for sending a page to its gnuplot session.  As you can see the structure of the plot is actually somewhat visible due to the markup language-look of indented LISP code.  This is only necessary for more involved plots however.
-
-The options should be fairly self explanatory; they are all well documented in the source code but as general rules:
-
-* `:style` refers to the type of line/color used to draw the line
-* `:title` names the object appropriately for legends, titles, etc.
-* `:color` directly selects the color of the line, and uses whatever values gnuplot understands
-* `:layout` refers to the heightxwidth of the page in terms of plots and is a cons pair
-* `:scale` refers to the amount of scaling to apply to the plots that make up the page
+Also: The source code doesn't bite; it's actually a straight forward implementation: gnuplot commands are generated and sent to a running gnuplot instance.  Everything is sent via a pipe; there are no temporary outpupt files etc. so it is easy to extend/modify behavior.
 
 [Next: Generic Math](http://github.com/ghollisjr/cl-ana/wiki/Generic-Math)
