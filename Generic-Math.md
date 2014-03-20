@@ -5,7 +5,7 @@ generic-math is used as the framework for tensor, error-propogation, quantity, a
 # Survey of extensions to LISP's math
 * **tensor**: Allows sequences/nested sequences to be treated as tensors (multi-indexed arrays).  Thus things like `(+ (list 2 3 4) 5)` evaluate to `(7 8 9)`.  Also provides `tensor-contract` which is a generalization of the dot product for vectors & matrix multiplication.
 * **error-propogation**: Automatically propogates gaussian errors during arithmetic via `err-num` type.  Useful for scientific computing.  err-nums are created with the `+-` function, and are printed back with `(+- ...)` notation so they can be read back.
-* **quantity**: Allows mathematical treatment of values with units.  Comes with lots of common units and physical constants already defined; also provides a framework for defining new units.  Keyword symbols are used to denote units so it is easy to define constants (e.g. speed of light -> `(* 299792458 (/ :meter :second))`)
+* **quantity**: Allows mathematical treatment of values with units.  Comes with lots of common units and physical constants already defined; also provides a framework for defining new units.  Keyword symbols are used to denote units so it is easy to define constants (e.g. speed of light -> `(* 299792458 (/ :meter :second))`).  Metric prefixes are provided as functions, e.g. `(centi :meter)`
 * **histogram**: As covered in the section on histograms, arithmetic with (just contiguous ATM) histograms is provided with the `+`, `-`, `*`, and `/` functions.
 
 # Tensors
