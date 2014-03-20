@@ -6,6 +6,15 @@ As a primer, here's how you would draw a sine function:
 
     (draw #'sin)
 
+LISP functions are sampled; we can change the sampling and plotting range:
+
+    (draw #'sin
+          :line-args (list :sampling (list :low 0
+                                           :high (* 2 pi)
+                                           :nsamples 500))
+          :plot-args (list :x-range (cons 0 (* 2 pi))
+                           :y-range (cons -1 1)))
+
 Any function which takes a floating point argument and returns a real value can be plotted.  Or we can plot this as a string formula:
 
     (draw "sin(x)")
