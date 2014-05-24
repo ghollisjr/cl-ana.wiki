@@ -1,4 +1,4 @@
-Plots are generating using gnuplot.  The structure of the `plotting` sublibrary tries to mirror that of gnuplot itself, minus a few things that were deemed redundant.  Names of properties, etc. are almost always taken directly from gnuplot.
+Plots are generating using [gnuplot](http://www.gnuplot.info/).  The structure of the `plotting` sublibrary tries to mirror that of gnuplot itself, minus a few things that were deemed redundant.  Names of properties, etc. are almost always taken directly from gnuplot.
 
 # Quick example
 
