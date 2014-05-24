@@ -66,7 +66,7 @@ Notice the use of `&allow-other-keys` here.  For histograms with many axes this 
 
 We'll cover plotting, fitting, etc. later, but as a demo,
 
-    (quick-draw *contiguous-hist*)
+    (draw *contiguous-hist*)
 
 shows the way 2-D histograms are plotted.
 
