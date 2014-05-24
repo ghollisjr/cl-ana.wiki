@@ -66,7 +66,7 @@ There is a single function for creating plots: `draw`.  `draw` takes as its firs
 
 * **first argument --> remaining arguments**
 * page --> no remaining arguments
-* plot2d --> page initargs
+* plot2d --> page-args being a plist of arguments for the page containing the plot
 * line --> page-args plot-args, where page-args and plot-args are plists containing settings for the page and plot
 * any other object type --> page-args, plot-args, and line-args which are all plists containing settings for the page, plot, and line object constructed from the object.
 
