@@ -115,7 +115,7 @@ Sometimes we want to give labels to axes, titles to plots, etc.  In general, tit
 
 Most of the time, the default legend settings are appropriate, but when you need to change it, you can specify legend settings for a plot via the `:legend` argument and the `legend` function.
 
-The arguments to `legend` are mostly taken directly from the (http://gnuplot.sourceforge.net/docs_4.2/node192.html)[gnuplot manual pages]; here are a couple of examples:
+The arguments to `legend` are mostly taken directly from the [http://gnuplot.sourceforge.net/docs_4.2/node192.html](gnuplot manual pages); here are a couple of examples:
 
 ## No legend:
 
