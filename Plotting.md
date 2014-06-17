@@ -111,6 +111,46 @@ You can also plot histograms:
 
 Sometimes we want to give labels to axes, titles to plots, etc.  In general, titles are specified by using the `:title` option for the object.  For plots, there are also the `:x-title` and `:y-title` options.  `:x-title` and `:y-title` do what they sound like: name the x and y axes.  For pages there is also the `:shown-title` option which places a visible title for the page; `:title` is used for e.g. the window title of a page but depends on the terminal type being used.
 
+# Legends/Keys
+
+Most of the time, the default legend settings are appropriate, but when you need to change it, you can specify legend settings for a plot via the `:legend` argument and the `legend` function.
+
+The arguments to `legend` are mostly taken directly from the (http://gnuplot.sourceforge.net/docs_4.2/node192.html)[gnuplot manual pages]; here are a couple of examples:
+
+## No legend:
+
+    (draw
+      (plot2d (list
+                (line #'sin
+                      :title "Sine")
+                (line #'cos
+                      :title "Cosine"))
+              :legend
+              (legend :show nil)))
+
+## Legend with border box:
+
+    (draw
+      (plot2d (list
+                (line #'sin
+                      :title "Sine")
+                (line #'cos
+                      :title "Cosine"))
+              :legend
+              (legend :box t)))
+
+## Legend at left-top corner instead of default:
+
+    (draw
+      (plot2d (list
+                (line #'sin
+                      :title "Sine")
+                (line #'cos
+                      :title "Cosine"))
+              :legend
+              (legend :location
+                      (cons :left :top))))
+
 # Terminal types and rendering images of plots
 
 Choosing which terminal type a page should use is done via the `:terminal` initarg; the default terminal type used is `wxt`.  Setting the output is done via the `:output` initarg; this is used for e.g. the path to the output file for postscript and PNG filess.
