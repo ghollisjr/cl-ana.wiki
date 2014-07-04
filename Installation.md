@@ -23,6 +23,10 @@ and quicklisp automatically downloads cl-ana and all its LISP dependencies.
 
 It may be that the quicklisp version is not up to date with the lastest version of cl-ana; in this case, one can use quicklisp to install cl-ana the first time, and as long as there are no new dependencies you can just download the newest source and place it somewhere ASDF knows about on your system, possibly removing the quicklisp version of cl-ana if necessary.
 
+#### libffi Note:
+
+If you start getting strange errors while loading GSLL or CFFI for the first time about 'ffi.h/ffitarget.h not found', then you probably need to create symbolic links to the libffi headers in /usr/include.  But have no fear, my [libcffi-compat](https://github.com/ghollisjr/libffi-compat) project has a script which will create these for you.
+
 ### Long version (Don't do this, it's scary and there are monsters)
 
 cl-ana depends on the following libraries on top of whatever implementation of LISP you decide:
