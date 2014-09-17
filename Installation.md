@@ -15,11 +15,11 @@ First install the following:
 * [GSL](http://www.gnu.org/software/gsl/)
 * [gnuplot](http://www.gnuplot.info/)
 
-Then all you have to do is run this in your favorite LISP implementation:
+Then all you have to do is run this in your favorite Lisp implementation:
 
 `(ql:quickload "cl-ana")`
 
-and quicklisp automatically downloads cl-ana and all its LISP dependencies.
+and quicklisp automatically downloads cl-ana and all its Lisp dependencies.
 
 It may be that the quicklisp version is not up to date with the lastest version of cl-ana; in this case, one can use quicklisp to install cl-ana the first time, and as long as there are no new dependencies you can just download the newest source and place it somewhere ASDF knows about on your system, possibly removing the quicklisp version of cl-ana if necessary.
 
@@ -29,7 +29,7 @@ If you start getting strange errors while loading GSLL or CFFI for the first tim
 
 ### Long version (Don't do this, it's scary and there are monsters)
 
-cl-ana depends on the following libraries on top of whatever implementation of LISP you decide:
+cl-ana depends on the following libraries on top of whatever implementation of Lisp you decide:
 
 * [ASDF](http://www.cliki.net/asdf)
 * [HDF5](http://www.hdfgroup.org/HDF5/)
@@ -43,7 +43,7 @@ cl-ana depends on the following libraries on top of whatever implementation of L
 * [gnuplot](http://www.gnuplot.info/)
 * [external-program] (http://github.com/sellout/external-program)
 
-The LISP library dependencies GSLL, Alexandria, iterate, antik, and cl-csv can all be easily installed via [quicklisp](http://www.quicklisp.org/beta/).  The order of dependency installation should be (along with LISP commands for installing via quicklisp):
+The Lisp library dependencies GSLL, Alexandria, iterate, antik, and cl-csv can all be easily installed via [quicklisp](http://www.quicklisp.org/beta/).  The order of dependency installation should be (along with Lisp commands for installing via quicklisp):
 
 1.  HDF5
 2.  GSL
