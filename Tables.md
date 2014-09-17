@@ -77,10 +77,10 @@ and then we can pass this value to whatever type-specific table functions we nee
 
 You've already been exposed to the `plist-table`, which is mostly useful for small datasets easily contained in memory.  The full list of table types supported out-of-the-box are:
 
-* **hdf-table**: Uses HDF5 datasets for storing the table data.  Since HDF5 stores type information in the dataset, this means you can read datasets from files and have the data automatically converted into LISP data types without having to know about the underlying structure.
+* **hdf-table**: Uses HDF5 datasets for storing the table data.  Since HDF5 stores type information in the dataset, this means you can read datasets from files and have the data automatically converted into Lisp data types without having to know about the underlying structure.
 * **hdf-table-chain**: A chain of hdf-tables which is supposed to contain datasets of the same type, but split across multiple files.  hdf-table-chains are read-only.
 * **ntuple-table**: Uses ntuples as provided by GSL and used by [PAW](http://paw.web.cern.ch/paw/).  ntuples do not (as far as I know) store type information in the data files, so you'll have to keep track of them manually if you decide to/are forced to use them.
-* **csv-table**: Allows read-write of datasets using Comma Separated Value files (CSVs).  For data types which print themselves in a form which `read` understands, you don't have to keep track of the field types in order to have values automatically converted into LISP equivalents.  Otherwise there will most likely be an error upon attempting to read the data; more work on this in the future.  Strings are handled appropriately as long as it does not start with a reader macro.
+* **csv-table**: Allows read-write of datasets using Comma Separated Value files (CSVs).  For data types which print themselves in a form which `read` understands, you don't have to keep track of the field types in order to have values automatically converted into Lisp equivalents.  Otherwise there will most likely be an error upon attempting to read the data; more work on this in the future.  Strings are handled appropriately as long as it does not start with a reader macro.
 * **plist-table**: Useful for in-memory datasets and testing, but not ideal for much else.
 * **table-chain**: An abstraction for accessing multiple tables containing portions of the same dataset distributed across multiple files.  The tables going into the chain can be of any type of table which has been defined already or by the user.  The disadvantage is that it is not easy to get data about the table which requires knowledge of what specific type the table is.  Of course if you're distributing data in different types of tables then you probably don't care about this anyway, and otherwise you can assume the type of table from the start.
 
@@ -104,7 +104,7 @@ There are a number of utilities available for working with typespecs; check the 
 
 ## Strings
 
-Strings are a tough spot when interfacing LISP and C-like systems.  The best solution currently is to use a character array which is long enough to store whatever strings you're interested in, along with an integer value which states the length of the character array which is significant (so that all strings don't have to have the same length).  Then you can use the function `char-vector->string` to convert the array & significant length into a LISP string.  You can use whatever method you want to achieve this, e.g. compound types; for another example see the serialization/histogram.lisp file.
+Strings are a tough spot when interfacing Lisp and C-like systems.  The best solution currently is to use a character array which is long enough to store whatever strings you're interested in, along with an integer value which states the length of the character array which is significant (so that all strings don't have to have the same length).  Then you can use the function `char-vector->string` to convert the array & significant length into a Lisp string.  You can use whatever method you want to achieve this, e.g. compound types; for another example see the serialization/histogram.lisp file.
 
 # Using typed-tables
 
@@ -117,7 +117,7 @@ Let's create an `hdf-table` with two fields "x" and "y" which are both double-fl
                                             :if-exists :supersede
                                             :if-does-not-exist :create))
 
-The options for `open-hdf-file` are analogous for the LISP function `open` intentionally, and `open-hdf-file` supports all the options and behavior of `open` (as much as I have tested).  Now that we have an open `hdf-file`, we can create an `hdf-table` for writing:
+The options for `open-hdf-file` are analogous for the Lisp function `open` intentionally, and `open-hdf-file` supports all the options and behavior of `open` (as much as I have tested).  Now that we have an open `hdf-file`, we can create an `hdf-table` for writing:
 
     (defparameter *hdf-table*
       (create-hdf-table *hdf-file* "/test"
@@ -152,7 +152,7 @@ Instead of explicitly opening and closing the hdf-file, it is often better to us
 
 The body of the `with-open-hdf-file` expression will be executed with `file` being bound to a freshly created hdf-file and closed after the body executes.  One can also use `:direction :input` to allow for cleanly reading data from an hdf-file, though for reasons I'll show this is actually seldom necessary.
 
-Now it's time to read the data from the table back into LISP.  To do this easily, we'll make use of the `hdf-table-chain` table type:
+Now it's time to read the data from the table back into Lisp.  To do this easily, we'll make use of the `hdf-table-chain` table type:
 
     (defparameter *hdf-table-chain*
       (wrap-for-reuse
@@ -179,7 +179,7 @@ Finally, to cleanup:
 
     (table-close *hdf-table-chain*)
 
-The other table types are all similar in their usage, and the convention for creating/opening tables is that there are two functions for some table type `table-type`: `create-table-type` and `open-table-type`.  Use the LISP function `describe` to see the documentation for these various table types to learn more about their usage, etc.
+The other table types are all similar in their usage, and the convention for creating/opening tables is that there are two functions for some table type `table-type`: `create-table-type` and `open-table-type`.  Use the Lisp function `describe` to see the documentation for these various table types to learn more about their usage, etc.
 
 ## More complicated example
 
@@ -204,7 +204,7 @@ Now to show how compound and array fields are handled.  We'll start with creatin
 
 When writing to a field which is itself a compound type, we represent this with a plist.  If you want to use an actual structure for the computation for efficiency reasons, there is the useful function `object->plist` from clos-utils which converts a structure into a plist.
 
-Arrays are represented with tensors (covered more later on).  Tensors solve the problem of multidimensional LISP arrays not having a recursive structure; this makes them difficult to write algorithms for.  Tensors on the other hand do have recursive structure; e.g. a 2-D array as a tensor is a list of lists, or vector of vectors, or even a list of vectors.
+Arrays are represented with tensors (covered more later on).  Tensors solve the problem of multidimensional Lisp arrays not having a recursive structure; this makes them difficult to write algorithms for.  Tensors on the other hand do have recursive structure; e.g. a 2-D array as a tensor is a list of lists, or vector of vectors, or even a list of vectors.
 
 There is slight inconvenience to using arrays in that you cannot use the `#(...)` reader macro to represent vectors; you have to use the `vector` function.  (This seems to be due to the reader macro being interpreted during/before macro expansion; I may be able to fix it in the future, but probably not.)  You are not required to use vectors to represent foreign arrays; any sequences work, though vectors are often the best choice.
 
