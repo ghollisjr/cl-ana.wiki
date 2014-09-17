@@ -1,8 +1,8 @@
-To remedy the situation of non-extensible math operators in Common Lisp, generic-math provides its own versions of almost all of the standard LISP math functions/macros.  (If the idea seems to be general, that's the rule for inclusion.)
+To remedy the situation of non-extensible math operators in Common Lisp, generic-math provides its own versions of almost all of the standard Lisp math functions/macros.  (If the idea seems to be general, that's the rule for inclusion.)
 
 generic-math is used as the framework for tensor, error-propogation, quantity, and histogram as well as being implicitly used in all other parts of cl-ana.
 
-# Survey of extensions to LISP's math
+# Survey of extensions to Lisp's math
 * **tensor**: Allows sequences/nested sequences to be treated as tensors (multi-indexed arrays).  Thus things like `(+ (list 2 3 4) 5)` evaluate to `(7 8 9)`.  Also provides `tensor-contract` which is a generalization of the dot product for vectors & matrix multiplication.
 * **error-propogation**: Automatically propogates gaussian errors during arithmetic via `err-num` type.  Useful for scientific computing.  err-nums are created with the `+-` function, and are printed back with `(+- ...)` notation so they can be read back.
 * **quantity**: Allows mathematical treatment of values with units.  Comes with lots of common units and physical constants already defined; also provides a framework for defining new units.  Keyword symbols are used to denote units so it is easy to define constants (e.g. speed of light -> `(* 299792458 (/ :meter :second))`).  Metric prefixes are provided as functions, e.g. `(centi :meter)`
@@ -12,7 +12,7 @@ generic-math is used as the framework for tensor, error-propogation, quantity, a
 
 Tensors as used in this project are not exactly the same thing as tensors from math/physics.  There is no necessity to talk about covariant/contravariant indices, etc.  However: These can be enforced by the user, and the tensor library tries to make this easy to understand and use.  There are two ways to create tensor objects:
 
-1. Use LISP sequences/nested sequences directly, i.e. `'((1 2) (3 4))` is a 4x4 tensor.
+1. Use Lisp sequences/nested sequences directly, i.e. `'((1 2) (3 4))` is a 4x4 tensor.
 2. Use `make-tensor` to automatically create the sequence/nested sequence.
 
 Rectangular tensors (tensors which have the same size in each dimension no matter where) are safe to use with all tensor functions; non-rectangular ones are only safe to use with `tensor-ref` and `tensor-map` as the fancier operations only make sense for rectangular tensors.
