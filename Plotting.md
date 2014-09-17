@@ -6,7 +6,7 @@ As a primer, here's how you would draw a sine function:
 
     (draw #'sin)
 
-LISP functions are sampled; we can change the sampling and plotting range:
+Lisp functions are sampled; we can change the sampling and plotting range:
 
     (draw #'sin
           :line-args (list :sampling (list :low 0
@@ -44,7 +44,7 @@ Finally we can save this to file:
       :terminal (png-term)
       :output "sinusoids.png"))
 
-As you can see, there are methods for `draw` defined for a page, plot or line, so one only has to wrap what one's plotting as necessary to yield a single page, plot or line object; if a method on `line` is defined for your object, you can use it directly, as is the case for LISP functions, formulaic strings, alists, and histograms.
+As you can see, there are methods for `draw` defined for a page, plot or line, so one only has to wrap what one's plotting as necessary to yield a single page, plot or line object; if a method on `line` is defined for your object, you can use it directly, as is the case for Lisp functions, formulaic strings, alists, and histograms.
 
 # Plotting structure
 
@@ -172,7 +172,7 @@ The `ps-term` and `eps-term` functions work similarly, though with different ava
 
 # Extending plot capabilities
 
-The easiest way to allow plotting of arbitrary LISP objects by simply defining methods on `line` returning a `data-line` object which is a sample of the LISP object.  This works for 2-D objects; 3-D objects are not yet supported but in principle will be supported by the `plot3d` plot type.
+The easiest way to allow plotting of arbitrary Lisp objects by simply defining methods on `line` returning a `data-line` object which is a sample of the Lisp object.  This works for 2-D objects; 3-D objects are not yet supported but in principle will be supported by the `plot3d` plot type.
 
 Also: The source code doesn't bite; it's actually a straight forward implementation: gnuplot commands are generated and sent to a running gnuplot instance.  Everything is sent via a pipe; there are no temporary output files etc. so it is easy to extend/modify behavior.
 
