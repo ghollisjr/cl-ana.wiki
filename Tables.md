@@ -281,8 +281,8 @@ Once you have defined these methods, you can use `table-reduce`, `do-table`, and
 
 In the case of typed-tables, if you want to extend typed-table your job is slightly easier.  The only methods you have to define are the open/create/close functions and `table-load-next-row` or `table-commit-row`, as the get/set-field functions are automatically defined.  The catch is that you have to store row data as a foreign object; the pointer to this object is a slot in `typed-table`.  This means that you have to correctly allocate/free space.  This is made easier by `typespec-foreign-alloc` which allocates space given a typespec and the number of objects of this typespec you wish to allocate, whereas `foreign-free` as provided by CFFI is sufficient for freeing the space.
 
-# Future plans
+# Better way to use tables
 
-It would be nice to have even more of the low-level details abstracted away from tables; I'm imagining a sort of programmable spreadsheet.  At the moment what's provided is doing the job however, so I'm not sure when that would happen.
+The usage of tables with cl-ana above is more or less the same as how you would do it in any other language.  However: [makeres](http://github.com/ghollisjr/makeres/) combined with [makeres-macro](http://github.com/ghollisjr/makeres-macro/) and [makeres-table](http://github.com/ghollisjr/makeres-table) provide a more declarative, dependency oriented way to do data analysis with tabular data.  They allow for results from processing tables to be specified individually, yet are compiled to a minimal number of passes over all source datasets.  Combined with [logres](http://github.com/ghollisjr/logres) and [logres-table](http://github.com/ghollisjr/logres-table) they provide a powerful data analysis environment.
 
 [Next: Histograms](http://github.com/ghollisjr/cl-ana/wiki/Histograms)
