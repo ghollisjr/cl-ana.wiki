@@ -40,7 +40,7 @@ To demonstrate the way you typically analyze data in a table, let's compute the 
 
 The `row-index` argument is a symbol which will have the row number bound to it during each iteration of the loop, and `*table*` is the table being looped over.
 
-Notice that we were able to refer directly to `x` and `y` in the table body.  This is a feature of `do-table`.  The second argument to `do-table` is a list of field names to be active during the loop over the table; the "lispified" symbol versions of these names (replace spaces & '_' with '-' and convert to symbol) are then available in the loop body taking the appropriate values for each row.  Alternatively, if you wanted something other than `x` to store the value of field "X", say, `var`, you could do this:
+Notice that we were able to refer directly to `x` and `y` in the table body.  This is a feature of `do-table`.  The second argument to `do-table` is a list of field names to be active during the loop over the table; the symbol versions of these names (case sensitive, e.g. `x` vs. `|x|`) are then available in the loop body taking the appropriate values for each row.  Alternatively, if you wanted something other than `X` to store the value of field "X", say, `var`, you could do this:
 
     (do-table (row-index *table*)
         ((var "X")
@@ -132,8 +132,8 @@ Now that we've created the table, let's write some random gibberish in there:
       for i below 10
       do (let ((i (float i 0d0)))
            (table-push-fields *hdf-table*
-             (x i)
-             (y (sqrt i)))))
+             (|x| i)
+             (|y| (sqrt i)))))
 
 and cleanup after ourselves:
 
@@ -168,9 +168,9 @@ We have to specify the list of file names to open in succession and the common p
           ("x"
            "y")
         (incf x-count)
-        (incf x-sum x)
+        (incf x-sum |x|)
         (incf y-count)
-        (incf y-sum y))
+        (incf y-sum |y|))
       (list (/ x-sum x-count)
             (/ y-sum y-count)))
     ==> (4.5 1.930600052603572)
@@ -197,9 +197,9 @@ Now to show how compound and array fields are handled.  We'll start with creatin
            for i from 1 below 10
            do (let ((i (float i 0d0)))
                 (table-push-fields hdf-table
-                  (struct (list :x i
-                                :y (expt i 1.5d0)))
-                  (array (vector i i i i i)))))
+                  (|struct| (list :|x| i
+                                  :|y| (expt i 1.5d0)))
+                  (|array| (vector i i i i i)))))
         (table-close hdf-table)))
 
 When writing to a field which is itself a compound type, we represent this with a plist.  If you want to use an actual structure for the computation for efficiency reasons, there is the useful function `object->plist` from clos-utils which converts a structure into a plist.
@@ -219,9 +219,9 @@ Let's compute some things using this table:
       (do-table (row-index table)
           ("struct"
            "array")
-        (incf array-sum array)
+        (incf array-sum |array|)
         (incf array-count)
-        (incf x-sum (getf struct :x))
+        (incf x-sum (getf |struct| :|x|))
         (incf x-count))
       (list (/ array-sum
                array-count)
@@ -248,12 +248,12 @@ Let's do this for our first compute-the-mean example:
       (do-table ((row-index fixnum) *hdf-table-chain*)
           ("x"
            "y")
-        (declare (fixnum x)
-                 (fixnum y))
+        (declare (fixnum |x|)
+                 (fixnum |y|))
         (incf x-count)
-        (incf x-sum x)
+        (incf x-sum |x|)
         (incf y-count)
-        (incf y-sum y))
+        (incf y-sum |y|))
       (list (/ x-sum x-count)
             (/ y-sum y-count)))
 
