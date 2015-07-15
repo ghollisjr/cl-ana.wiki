@@ -56,6 +56,7 @@ The Lisp library dependencies GSLL, Alexandria, iterate, antik, and cl-csv can a
 8.  iterate          `(ql:quickload "iterate")`
 9.  antik            `(ql:quickload "antik")`
 10. cl-csv           `(ql:quickload "cl-csv")`
+11. cl-fad           `(ql:quickload "cl-fad")`
 
 # Installing cl-ana
 
