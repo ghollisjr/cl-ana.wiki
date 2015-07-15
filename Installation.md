@@ -41,6 +41,7 @@ cl-ana depends on the following libraries on top of whatever implementation of L
 * [antik](http://www.common-lisp.net/project/antik/)
 * [cl-csv](https://github.com/AccelerationNet/cl-csv)
 * [gnuplot](http://www.gnuplot.info/)
+* [cl-fad](http://weitz.de/cl-fad/)
 * [external-program] (http://github.com/sellout/external-program)
 
 The Lisp library dependencies GSLL, Alexandria, iterate, antik, and cl-csv can all be easily installed via [quicklisp](http://www.quicklisp.org/beta/).  The order of dependency installation should be (along with Lisp commands for installing via quicklisp):
