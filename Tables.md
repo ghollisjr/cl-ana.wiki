@@ -1,4 +1,4 @@
-Tables are an abstraction of datasets analogous to a database: rows of fields (which rightly confuses anyone familiar with farming).
+Tables are an abstraction of datasets analogous to a database: rows of fields.
 
 # Plist example
 
