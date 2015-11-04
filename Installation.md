@@ -14,6 +14,7 @@ First install the following:
 * [HDF5](http://www.hdfgroup.org/HDF5/)
 * [GSL](http://www.gnu.org/software/gsl/)
 * [gnuplot](http://www.gnuplot.info/)
+* [expect](http://expect.sourceforge.net/)
 
 Then all you have to do is run this in your favorite Lisp implementation:
 
@@ -41,6 +42,7 @@ cl-ana depends on the following libraries on top of whatever implementation of L
 * [antik](http://www.common-lisp.net/project/antik/)
 * [cl-csv](https://github.com/AccelerationNet/cl-csv)
 * [gnuplot](http://www.gnuplot.info/)
+* [expect](http://expect.sourceforge.net/)
 * [cl-fad](http://weitz.de/cl-fad/)
 * [external-program] (http://github.com/sellout/external-program)
 
@@ -49,14 +51,15 @@ The Lisp library dependencies GSLL, Alexandria, iterate, antik, and cl-csv can a
 1.  HDF5
 2.  GSL
 3.  gnuplot
-4.  external-program `(ql:quickload "external-program")`
-5.  CFFI             `(ql:quickload "cffi")`
-6.  Alexandria       `(ql:quickload "alexandria")`
-7.  GSLL             `(ql:quickload "gsll")`
-8.  iterate          `(ql:quickload "iterate")`
-9.  antik            `(ql:quickload "antik")`
-10. cl-csv           `(ql:quickload "cl-csv")`
-11. cl-fad           `(ql:quickload "cl-fad")`
+4.  expect
+5.  external-program `(ql:quickload "external-program")`
+6.  CFFI             `(ql:quickload "cffi")`
+7.  Alexandria       `(ql:quickload "alexandria")`
+8.  GSLL             `(ql:quickload "gsll")`
+9.  iterate          `(ql:quickload "iterate")`
+10.  antik            `(ql:quickload "antik")`
+11. cl-csv           `(ql:quickload "cl-csv")`
+12. cl-fad           `(ql:quickload "cl-fad")`
 
 # Installing cl-ana
 
