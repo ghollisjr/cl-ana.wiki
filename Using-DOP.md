@@ -1,0 +1,21 @@
+DOP with cl-ana is most useful when working on large projects; my personal use case has been particle physics data analysis, which requires both large datasets and large numbers of intermediate results for quality control and exploration of methods and data selection for obtaining final results.  I've modelled the following problem on my personal experiences so that the advantages and potential disadvantages of DOP as I see them can be best displayed.
+
+# Setting Up DOP
+
+For ease of use, this example will use the `:cl-ana` package:
+
+    (require 'cl-ana)
+    (in-package :cl-ana)
+
+All DOP code belongs to a _project_.  Each project is defined by the `defproject` macro:
+
+    (defproject wiki-example "/home/user/example-code/logged-results"
+      (list #'macrotrans #'branchtrans #'tabletrans #'progresstrans)
+      (fixed-cache 5))
+
+This would define a project called `wiki-example` which would have all results stored under the "/home/user/example-code/logged-results" directory, which would be created if it does not already exist.  The transformation pipeline is a list of functions into which the project's target recipe table is fed into in the order they occur, and the result of each function is fed into the next, yielding the final target table to be computed.  This example uses
+
+1. `macrotrans`: Enables special macros defined by `define-res-macro` which are expanded after compile time unlike ordinary macros.  These "res-macros" are needed to allow further transformations to work properly, especially `tabletrans`.  `macrotrans` must always be placed before `tabletrans` whenever it is used.
+2. `branchtrans`: Enables branching computations.  Branching computations are implicitly parallel, meaning that different versions of results can be calculated and kept separate from each other without the user needing to explicitly manage them with e.g. a hash-table or otherwise.  Useful for exploring settings or different methods.
+3. `tabletrans`: `tabletrans` is a killer-feature of cl-ana's DOP in my humble opinion, as it provides heavy optimizations for looping over tabular data which allow separate definition of results to be computed in single passes and easy definitions of subsets of data, minimizing the number of passes executed over source data (large-data optimization).
+4. `progresstrans`: Basic transformation which prints the progress of the computation to standard output so that you can see what's happening.
