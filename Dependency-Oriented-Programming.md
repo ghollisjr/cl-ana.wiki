@@ -1,4 +1,4 @@
-Dependency-Oriented Programming (DOP) is the best term I could come up with for a style of programming in which programs are described via recipes for targets and their interdependencies as opposed to explicitly writing an algorithm either procedurally or functionally.  GNU Make is an excellent example of DOP, as are spreadsheets to a limited fashion.  DOP is well-suited for many programming tasks I've personally run into, from program compilation to data analysis.
+Dependency-Oriented Programming (DOP) is the best term I could come up with for a style of programming in which programs are described via recipes for targets and their interdependencies as opposed to explicitly writing an algorithm either procedurally or functionally.  GNU Make is an excellent example of DOP, as are some aspects of spreadsheets.  DOP is well-suited for many programming tasks I've personally run into, from program compilation to data analysis.
 
 cl-ana offers the unique extension to commonly-available DOP-like tools by allowing the user direct access to a recipe pre-processor which runs the raw target recipes through a pipeline of transformations, with the resulting table of target recipes being "solved" by a standard dependency-solving algorithm.  The user can define and insert arbitrary transformations into this pipeline, relieving the user from the task of resolving dependencies entirely by taking advantage of the common dependency-solving algorithm.
 
@@ -39,4 +39,54 @@ or
     ==>
     5
 
-With appropriate settings for the project, there would also be copies of `A` and `(length A)` stored to disk, and depending on the caching method selected, these targets might not actually be taking space in memory until directly requested by a computation or from the REPL.
+With appropriate settings for the project, there would also be copies of `A` and `(length A)` stored to disk, and depending on the caching method selected, these targets might not actually be taking space in memory until directly requested by a computation or from the REPL.  This allows projects to contain as many targets as allowed by the disk space available, and is not limited by the memory (i.e. the results are stored to disk, but the recipe code still ends up in memory at the moment).
+
+At this point, we may wish to call it a day and continue working later.  With proper settings, all you would have to do is save your project code and close your Lisp session.  Upon restarting Lisp, you could reload your project code and type the following into the REPL:
+
+    (load-project)
+    (makeres)
+
+and the above results would be read from disk.  For the sake of the example, suppose we wanted the square-root of each element of `A`:
+
+    (defres (sqrt A)
+      (sqrt A))
+
+and possibly a function which would return the difference between a single argument and the length of `A`:
+
+    (defres fn
+      (lambda (x)
+        (- x (res (length A)))))
+
+As an aside, functions cannot be saved to disk by cl-ana currently, although if you find a way, you can define your own method (and hopefully tell me how to add it to cl-ana!).  For curiosity, perhaps you'd like to make a plot of this function for later:
+
+    (defres (plot fn)
+      (draw
+       (page (list
+               (plot2d (list
+                         (line (res fn)
+                               :sampling (list :nsamples 1000
+                                               :low 0d0
+                                               :high 10d0)
+                               :title "fn"
+                               :color "red"
+                               :style "lines"))))
+             :output (work-path "plots/fn.jpg")
+             :terminal (jpeg-term))))
+
+This example makes use of the `work-path` function.  `work-path` takes a format string with the same rules as the standard `format` function along with arguments to be parsed into the format string, and returns a path relative to the project work directory, ensuring that all necessary directories exist before returning.  Thus, this example would result in a jpeg image being written to the "plots/fn.jpg" path underneath the project work directory.
+
+To demonstrate the power of DOP, suppose we discover that `A` is missing a few elements, and its correct definition would have been:
+
+    (defres A
+      (list 1 2 3 4 5 6 7 8 9 10))
+
+If we entered this new definition into the Lisp instance, then clearly every other target's value would need to change.  Welcome to DOP: All you have to do is enter
+
+    (makeres-propogate!)
+    (makeres)
+
+into the REPL to have all dependent results recalculated.  `(makeres-propogate!)` tells cl-ana to propogate the change of `A`'s definition so that dependent targets are set to be computed again, while non-dependent targets will not be recalculated.
+
+The following pages dive into the practical details of using DOP with cl-ana in addition to explaining the basics of modifying the transformation pipeline to extend Lisp in ways that are extremely difficult with traditional/established use of macros.
+
+[Next: ]()
