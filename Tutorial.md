@@ -16,6 +16,6 @@ Lower-level cl-ana:
 
 Higher-level cl-ana:
 
-* [Introduction to Dependency-Oriented Programming](http://github.com/ghollisjr/cl-ana/wiki/Dependency-Oriented)
-* [Using DOP with cl-ana](http://github.com/ghollisjr/cl-ana/wiki/UsingDOP)
-* [Creating your own language](http://github.com/ghollisjr/cl-ana/wiki/CreatingYourOwnLanguage)
+* [Introduction to Dependency-Oriented Programming](http://github.com/ghollisjr/cl-ana/wiki/Dependency-Oriented-Programming)
+* [Using DOP with cl-ana](http://github.com/ghollisjr/cl-ana/wiki/Using-DOP)
+* [Creating your own language](http://github.com/ghollisjr/cl-ana/wiki/Creating-Your-Own-Language)
