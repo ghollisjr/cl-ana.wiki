@@ -19,7 +19,7 @@ To help understand what all this means in practice, we start with a simple examp
 The `defres` macro defines a target by its ID along with its recipe.  The ID can be any Lisp form, and will not be evaluated.  The recipe is a body of expressions which is implicitly placed inside a `progn` form, so that the last expression in the body yields the return value.  So, this form defines a target with ID `A` and body `((list 1 2 3 4 5))`.  The body is not evaluated until a call to `makeres` which runs the transformation pipeline along with the dependency-solving algorithm.  We might be interested in a number of properties about `A`, such as its length:
 
     (defres (length A)
-      (length (res A))
+      (length (res A)))
 
 This target would have ID `(length A)` and have a body which would return the length of the list `A` by using the `res` macro.  The `res` macro is the way one refers to other targets, and using `res` to refer to other targets allows the dependency-solving algorithm to know which order to attempt evaluation of targets.
 
@@ -86,6 +86,46 @@ If we entered this new definition into the Lisp instance, then clearly every oth
     (makeres)
 
 into the REPL to have all dependent results recalculated.  `(makeres-propogate!)` tells cl-ana to propogate the change of `A`'s definition so that dependent targets are set to be computed again, while non-dependent targets will not be recalculated.
+
+Full working code for this example is:
+
+    (require 'cl-ana)
+    (in-package :cl-ana)
+
+    (defproject example "/home/user/dop-example/logged-results"
+      ()
+      (fixed-cache 5))
+
+    (defres A
+      (list 1 2 3 4 5))
+
+    ;; Changed A:
+    ;; (defres A
+    ;;   (list 1 2 3 4 5 6 7 8 9 10))
+
+    (defres (length A)
+      (length (res A)))
+
+    (defres (sqrt A)
+      (sqrt A))
+
+    (defres fn
+      (lambda (x)
+        (- x (res (length A)))))
+
+    (defres (plot fn)
+      (draw
+       (page (list
+               (plot2d (list
+                         (line (res fn)
+                               :sampling (list :nsamples 1000
+                                               :low 0d0
+                                               :high 10d0)
+                               :title "fn"
+                               :color "red"
+                               :style "lines"))))
+             :output (work-path "plots/fn.jpg")
+             :terminal (jpeg-term))))
 
 The following pages dive into the practical details of using DOP with cl-ana in addition to explaining the basics of modifying the transformation pipeline to extend Lisp in ways that are extremely difficult with traditional/established use of macros.
 
