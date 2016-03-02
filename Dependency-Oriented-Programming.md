@@ -30,14 +30,12 @@ If we typed the above two blocks of code into a properly prepared Lisp instance,
 As long as no errors were incurred, the computation would result in having the targets `A` and `(length A)` available for direct access at the REPL or for future computations.  For example,
 
     (print (res A))
-    ==>
-    (1 2 3 4 5)
+    ==> (1 2 3 4 5)
 
 or
 
     (print (res (length A)))
-    ==>
-    5
+    ==> 5
 
 With appropriate settings for the project, there would also be copies of `A` and `(length A)` stored to disk, and depending on the caching method selected, these targets might not actually be taking space in memory until directly requested by a computation or from the REPL.  This allows projects to contain as many targets as allowed by the disk space available, and is not limited by the memory (i.e. the results are stored to disk, but the recipe code still ends up in memory at the moment).
 
