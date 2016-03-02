@@ -9,11 +9,11 @@ For ease of use, this example will use the `:cl-ana` package:
 
 All DOP code belongs to a _project_.  Each project is defined by the `defproject` macro:
 
-    (defproject wiki-example "/home/user/dop-large-example/logged-results"
+    (defproject large-example "/home/user/dop-large-example/logged-results"
       (list #'macrotrans #'branchtrans #'tabletrans #'progresstrans)
       (fixed-cache 5))
 
-This would define a project called `wiki-example` which would have all results stored under the "/home/user/dop-large-example/logged-results" directory, which would be created if it does not already exist.  The transformation pipeline is a list of functions into which the project's target recipe table is fed into in the order they occur, and the result of each function is fed into the next, yielding the final target table to be computed.  This example uses
+This would define a project called `large-example` which would have all results stored under the "/home/user/dop-large-example/logged-results" directory, which would be created if it does not already exist.  The transformation pipeline is a list of functions into which the project's target recipe table is fed into in the order they occur, and the result of each function is fed into the next, yielding the final target table to be computed.  This example uses
 
 1. `macrotrans`: Enables special macros defined by `define-res-macro` which are expanded after compile time unlike ordinary macros.  These "res-macros" are needed to allow further transformations to work properly, especially `tabletrans`.  `macrotrans` must always be placed before `tabletrans` whenever it is used, and should generally be placed at the start of the pipeline unless you can find a good reason to do otherwise.
 2. `branchtrans`: Enables branching computations.  Branching computations are implicitly parallel (as seen by other transformations, not by the CPU yet), meaning that different versions of results can be calculated and kept separate from each other without the user needing to explicitly manage them with e.g. a hash-table or otherwise.  At the moment, the different settings to branch on must be known outside of the DOP system, though it may be possible to remove this limitation in the future.  It's generally useful for exploring settings or different methods.
@@ -31,11 +31,11 @@ Next are settings for `tabletrans`:
 The `ensure-*` functions are necessary to tell `macrotrans` about the operators used by `tabletrans`, and `*print-progress*` tells `tabletrans` to print the progress over each table pass every 10 rows.  As an optional but often useful feature, I often include the following function in my project definition code:
 
     (defun project-graph->png ()
-      (dot->png (dot-compile "/home/user/dop-large-example/6bar-graph.dot"
+      (dot->png (dot-compile "/home/user/dop-large-example/graph.dot"
                              :if-exists :supersede)
-                "/home/user/dop-large-example/6bar-graph.png"))
+                "/home/user/dop-large-example/graph.png"))
 
-This function generates a PNG image of your project's dependency graph at "/home/user/dop-large-example/6bar-graph.png" and a corresponding ASCII .dot description file, provided you have [graphviz](http://www.graphviz.org/) installed.  Though not technically necessary, having the ability to visualize your entire project can be useful, not only for your own understanding but also for finding bugs.
+This function generates a PNG image of your project's dependency graph at "/home/user/dop-large-example/graph.png" and a corresponding ASCII .dot description file, provided you have [graphviz](http://www.graphviz.org/) installed.  Though not technically necessary, having the ability to visualize your entire project can be useful, not only for your own understanding but also for finding bugs.
 
 # Source data
 
