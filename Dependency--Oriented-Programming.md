@@ -95,7 +95,7 @@ Full working code for this example is:
     (defproject example "/home/user/dop-example/logged-results"
     ;; progresstrans prints progress so you can see how a computation unfolds
       (list #'progresstrans)
-      (fixed-cache 5))
+      #'open-cache)
 
     (defres A
       (list 1 2 3 4 5))
