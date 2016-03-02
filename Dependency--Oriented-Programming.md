@@ -93,7 +93,8 @@ Full working code for this example is:
     (in-package :cl-ana)
 
     (defproject example "/home/user/dop-example/logged-results"
-      ()
+    ;; progresstrans prints progress so you can see how a computation unfolds
+      (list #'progresstrans)
       (fixed-cache 5))
 
     (defres A
