@@ -189,6 +189,8 @@ which looks like
 
 ![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/src/x-hist.png)
 
+## Model Fitting
+
 There are multiple approaches at this point for extracting the signal.  Without knowing about the `Y` behavior, we could try fitting the data with an insightful model:
 
     ;; Model fitting:
@@ -304,6 +306,35 @@ which looks like:
 
 ![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/model.png)
 
-At this point it might be useful to view our project graphically.  Due to the number of targets, it is not easy to view on the webpage, so below is a plot of our project without the bootstrapping result targets:
+As can be seen, fitting with a model does a fairly good job of extracting the distribution due to the simplicity of the dataset and our knowledge of its behavior.  At this point it might be useful to view our project graphically.  Due to the number of targets, it is not easy to view on the webpage, so below is a plot of our project without the bootstrapping result targets:
 
 ![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/graph1.png)
+
+## Cut on Y
+
+If there were more dimensions to the data, or if the error in the model fit is intolerable, then fitting with the model would not be enough to separate the signal from the background.  We therefore should take advantage of the 2-D nature of the data and investigate correlations.  We can do this via a 2-D histogram:
+
+    (defres (src x-y hist)
+      (dotab (res src)
+          ((hist (make-shist '((:name "X" :low -9d0 :high 9d0 :nbins 100)
+                               (:name "Y" :low -5d0 :high 8d0 :nbins 100)))))
+          hist
+        (hins hist (list (field x)
+                         (field y)))))
+    
+    ;; plot
+    (defres (plot (src x-y hist))
+      (let* ((hist (res (src x-y hist))))
+        (draw
+         (page (list
+                (plot2d (list
+                         (line hist))
+                        :title "X-Y Distribution"
+                        :x-title "X"
+                        :y-title "Y"))
+               :output (work-path "plots/src/x-y-hist.jpg")
+               :terminal (jpeg-term)))))
+
+where the plot looks like
+
+![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/src/x-y-hist.jpg)
