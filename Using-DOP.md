@@ -26,7 +26,7 @@ Next are settings for `tabletrans`:
 
     (ensure-table-binding-ops)
     (ensure-table-op-expanders)
-    (setf *print-progress* 10)
+    (setf *print-progress* 1000)
 
 The `ensure-*` functions are necessary to tell `macrotrans` about the operators used by `tabletrans`, and `*print-progress*` tells `tabletrans` to print the progress over each table pass every 10 rows.  As an optional but often useful feature, I often include the following function in my project definition code:
 
@@ -97,3 +97,44 @@ So that we can attempt to separate signal from background, we will use the follo
     (defres (background offset sigma)
       1d0)
 
+With these settings, it's possible to create the dataset:
+
+    ;; Source data bootstrap
+    (defres bootstrap
+      (with-open-hdf-file (file (work-path "data.h5")
+                                :direction :output
+                                :if-exists :supersede
+                                :if-does-not-exist :create)
+                          (let ((tab (create-hdf-table file
+                                                       "/table"
+                                                       '(("X" . :double)
+                                                         ("Y" . :double)))))
+                            ;; Signal
+                            (loop
+                             for i below (res (signal nrows))
+                             do
+                             (let* ((x (* (res (signal x sigma))
+                                          (alexandria:gaussian-random -5d0 5d0)))
+                                    (b (+ (* (res (signal offset sigma))
+                                             (alexandria:gaussian-random -5d0 5d0))
+                                          (res (signal offset mean))))
+                                    (y (+ (* (res (signal slope)) x)
+                                          b)))
+                               (table-push-fields tab
+                                                  x
+                                                  y)))
+                            ;; Background
+                            (loop
+                             for i below (res (background nrows))
+                             do
+                             (let* ((x (* (res (background x sigma))
+                                          (alexandria:gaussian-random -5d0 5d0)))
+                                    (b (+ (* (res (background offset sigma))
+                                             (alexandria:gaussian-random -5d0 5d0))
+                                          (res (background offset mean))))
+                                    (y (+ (* (res (background slope)) x)
+                                          b)))
+                               (table-push-fields tab
+                                                  x
+                                                  y)))
+                            (table-close tab))))
