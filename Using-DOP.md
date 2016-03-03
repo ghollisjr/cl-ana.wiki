@@ -26,7 +26,7 @@ Next are settings for `tabletrans`:
 
     (ensure-table-binding-ops)
     (ensure-table-op-expanders)
-    (setf *print-progress* 1000)
+    (setf *print-progress* 10000)
 
 The `ensure-*` functions are necessary to tell `macrotrans` about the operators used by `tabletrans`, and `*print-progress*` tells `tabletrans` to print the progress over each table pass every 10 rows.  As an optional but often useful feature, I often include the following function in my project definition code:
 
@@ -138,3 +138,44 @@ With these settings, it's possible to create the dataset:
                    x
                    y)))
           (table-close tab))))
+
+# Analyzing the dataset
+
+With the dataset available, a source table can be created:
+    
+    ;; Source data
+    (defres src
+      (srctab (hdf-opener (work-path "data.h5")
+                          '(("X" . :double)
+                            ("Y" . :double)))
+              (res bootstrap)))
+
+The `srctab` operator creates a source table object and takes two arguments: a table opener function and a bootstrap form.  There are various table openers available with cl-ana for working with CSV, HDF5, ntuples and plist tables.  In this case we use the `hdf-opener` which needs to know the source file path and the field names and types formatted in an alist.  Since we've generated the data by hand, we can supply the bootstrap target to the bootstrap argument.  In general, the bootstrap argument is never evaluated but allows you to specify additional dependencies for the source data.
+
+At this point we can create a histogram of the background-contaminated `X` distribution
+
+    ;; contaminated X histogram
+    (defres (src x hist)
+      (dotab (res src)
+          ((hist (make-shist '((:name "X" :low -9d0 :high 9d0 :nbins 100)))))
+          hist
+        (hins hist (list (field x)))))
+
+along with a plot
+
+    (defres (plot (src x hist))
+      (draw
+       (page (list
+              (plot2d (list
+                       (line (res (src x hist))
+                             :style "boxes"
+                             :color "red"
+                             :title "Contaminated X Distribution"))
+                      :x-title "X"
+                      :y-title "Count"))
+             :output (work-path "plots/src/x-hist.jpg")
+             :terminal (jpeg-term))))
+
+which looks like this:
+
+![Contaminated X Distribution](www.github.com/ghollisjr/repository/cl-ana/master/wiki/dop-large-example/plots/src/x-hist.jpg)
