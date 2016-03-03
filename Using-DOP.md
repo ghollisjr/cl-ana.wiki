@@ -105,36 +105,36 @@ With these settings, it's possible to create the dataset:
                                 :direction :output
                                 :if-exists :supersede
                                 :if-does-not-exist :create)
-                          (let ((tab (create-hdf-table file
-                                                       "/table"
-                                                       '(("X" . :double)
-                                                         ("Y" . :double)))))
-                            ;; Signal
-                            (loop
-                             for i below (res (signal nrows))
-                             do
-                             (let* ((x (* (res (signal x sigma))
-                                          (alexandria:gaussian-random -5d0 5d0)))
-                                    (b (+ (* (res (signal offset sigma))
-                                             (alexandria:gaussian-random -5d0 5d0))
-                                          (res (signal offset mean))))
-                                    (y (+ (* (res (signal slope)) x)
-                                          b)))
-                               (table-push-fields tab
-                                                  x
-                                                  y)))
-                            ;; Background
-                            (loop
-                             for i below (res (background nrows))
-                             do
-                             (let* ((x (* (res (background x sigma))
-                                          (alexandria:gaussian-random -5d0 5d0)))
-                                    (b (+ (* (res (background offset sigma))
-                                             (alexandria:gaussian-random -5d0 5d0))
-                                          (res (background offset mean))))
-                                    (y (+ (* (res (background slope)) x)
-                                          b)))
-                               (table-push-fields tab
-                                                  x
-                                                  y)))
-                            (table-close tab))))
+        (let ((tab (create-hdf-table file
+                                     "/table"
+                                     '(("X" . :double)
+                                       ("Y" . :double)))))
+          ;; Signal
+          (loop
+             for i below (res (signal nrows))
+             do
+               (let* ((x (* (res (signal x sigma))
+                            (alexandria:gaussian-random -5d0 5d0)))
+                      (b (+ (* (res (signal offset sigma))
+                               (alexandria:gaussian-random -5d0 5d0))
+                            (res (signal offset mean))))
+                      (y (+ (* (res (signal slope)) x)
+                            b)))
+                 (table-push-fields tab
+                   x
+                   y)))
+          ;; Background
+          (loop
+             for i below (res (background nrows))
+             do
+               (let* ((x (* (res (background x sigma))
+                            (alexandria:gaussian-random -5d0 5d0)))
+                      (b (+ (* (res (background offset sigma))
+                               (alexandria:gaussian-random -5d0 5d0))
+                            (res (background offset mean))))
+                      (y (+ (* (res (background slope)) x)
+                            b)))
+                 (table-push-fields tab
+                   x
+                   y)))
+          (table-close tab))))
