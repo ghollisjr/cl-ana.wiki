@@ -45,14 +45,14 @@ I cannot recommend the combination of Emacs+SLIME for a Lisp environment highly 
     (add-to-list 'load-path "/path/to/cl-ana/emacs-lisp")
     (load "cl-ana.el")
 
-adjusting the path appropriately.  The keyboard shortcuts enabled are are the function keys, and are
+adjusting the path appropriately.  The keyboard shortcuts enabled are on the function keys, and are
 
-* F5: Propogate changes and recalculate.  Runs `(makeres-propogate!)` followed by `(makeres)` in the REPL.
-* F6: Require system and use package with analogous name.  Package must have same symbol as ASDF system.
-* F7: Save snapshot of current project logged results.
-* F8: Load logged results from disk.  This only loads the current result log; checking out a snapshot potentially overwrites results, so an automatic function is not included for safety.
+* **F5**: Propogate changes and recalculate.  Runs `(makeres-propogate!)` followed by `(makeres)` in the REPL.
+* **F6**: Require system and use package with analogous name.  Package must have same symbol as ASDF system.
+* **F7**: Save snapshot of current project logged results.
+* **F8**: Load logged results from disk.  This only loads the current result log; checking out a snapshot potentially overwrites results, so an automatic function is not included for safety.
 
-Combining these shortcuts with those enabled by SLIME makes working with cl-ana's DOP extremely efficient.
+Combining these shortcuts with those enabled by SLIME makes working with cl-ana's DOP much more efficient than typing everything into the REPL manually.
 
 # Source data
 
