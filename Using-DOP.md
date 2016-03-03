@@ -676,7 +676,7 @@ which looks like
 
 ![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/branching-cuts.jpg)
 
-At this point we can create cutting functions and filtered tables, all still branching on the nsigma cut:
+At this point we can create cutting functions, filtered tables, and `X` histograms, all still branching on the nsigma cut:
 
     ;; Cut function:
     (defres y-cut
@@ -692,3 +692,23 @@ At this point we can create cutting functions and filtered tables, all still bra
                            (funcall upper-fit x)))))))
     (logres-ignore y-cut)
 
+    ;; y-cut table
+    (defres (src y-cut)
+      (branch (res y-cut)
+              (ltab (res src)
+                  ()
+                (when (funcall (res y-cut)
+                               (field x)
+                               (field y))
+                  (push-fields)))))
+    
+    (defres (src y-cut x hist)
+      (branch (res (src y-cut))
+              (dotab (res (src y-cut))
+                  ((hist (make-shist '((:name "X" :low -9d0 :high 9d0 :nbins 100)))))
+                  hist
+                (hins hist (list (field x))))))
+
+We can now plot the various cut histograms to see what effect there is:
+
+(needs work)
