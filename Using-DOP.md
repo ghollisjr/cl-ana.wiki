@@ -338,3 +338,5 @@ If there were more dimensions to the data, or if the error in the model fit is i
 where the plot looks like
 
 ![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/src/x-y-hist.jpg)
+
+(Here a JPEG image was used instead of PNG due to colorboxes not being plotted correctly in PNG terminals on some systems.)  Assuming we are aware of the difference in `Y`-`X` slopes between signal and background, this plot allows us to recognize the upper part of the distribution as signal and the rest as background, although there is a shared region where it is still impossible to distinguish signal from background.  Assuming we would be able to correct for lost signal later, we could remove background contamination by naively cutting as follows:
