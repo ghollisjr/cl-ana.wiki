@@ -178,4 +178,4 @@ along with a plot
 
 which looks like this:
 
-![Contaminated X Distribution](www.github.com/ghollisjr/repository/cl-ana/blob/master/wiki/dop-large-example/plots/src/x-hist.jpg)
+![Contaminated X Distribution](www.github.com/ghollisjr/repository/cl-ana/blob/master/wiki/dop-large-example/plots/src/x-hist.png)
