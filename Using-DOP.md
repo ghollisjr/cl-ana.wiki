@@ -500,7 +500,7 @@ We can now create alist maps from `X` to the lower and upper bounds:
                       :key #'car))))
     
     (defres (y-cut upper-bounds)
-      (branch *y-cut-nsigmas*
+      (branch (res (y-cut lower-bounds))
               (let ((fit-params (res (y-cut fit-params))))
     
                 (sort (loop
@@ -517,7 +517,7 @@ We can now create alist maps from `X` to the lower and upper bounds:
 
 The `branch` operator serves multiple purposes.  Branching calculations work by choosing multiple values from a branch list and executing the same expression for different values of the branch list, collecting the results in a hash-table mapping from the branch value to the result.  This is done in such a way that future transformations in the pipeline don't have to know anything about the branching, meaning that even table definitions can be branched.  When defining a branching calculation, the entire result body must be a call to the `branch` operator, which takes the branch list, branching expression, and an optional test argument for the hash-table used for collecting results.  The test should be able to distinguish the values used for branching.
 
-When branching, referring to a target which is also branching according to the same branch list is referencing the result value for that branch, making it easy to express parallel computations.  The branch-list argument can either be the original branch form or any simultaneously-branching target.  To access the branch value being used, the form `(branch)` can be used.  Alternatively, when nested branching is used one can supply an argument to `branch` specifying the branch list form or a simultaneously-branching target to access the correct branch value.
+When branching, referring to a target which is also branching according to the same branch list is referencing the result value for that branch, making it easy to express parallel computations.  The branch-list argument must be a simultaneously-branching target, so either the first target to start branching or another branching target connected in a chain of branching targets to the original.  To access the branch value being used, the form `(branch)` can be used.  Alternatively, when nested branching is used one can supply an argument to `branch` specifying a simultaneously-branching target to access the correct branch value.
 
 To smoothen the cut and allow for an entry-level expression, we can create a linear fit to the cut points for each branch value:
 
@@ -675,3 +675,20 @@ We can now make a plot of the cut area along with each chosen cut bounds and the
 which looks like
 
 ![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/branching-cuts.jpg)
+
+At this point we can create cutting functions and filtered tables, all still branching on the nsigma cut:
+
+    ;; Cut function:
+    (defres y-cut
+      (branch (res (y-cut lower-bounds fit))
+              (let ((lower-fit (res (y-cut lower-bounds fit)))
+                    (upper-fit (res (y-cut upper-bounds fit))))
+                (lambda (x y)
+                  (and (<= (car (res (y-cut x-range)))
+                           x
+                           (cdr (res (y-cut x-range))))
+                       (<= (funcall lower-fit x)
+                           y
+                           (funcall upper-fit x)))))))
+    (logres-ignore y-cut)
+
