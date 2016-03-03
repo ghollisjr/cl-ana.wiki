@@ -56,3 +56,44 @@ Combining these shortcuts with those enabled by SLIME makes working with cl-ana'
 
 # Source data
 
+Both for ease of distribution and for showing how to use the bootstrapping functionality of cl-ana.makeres-table, source data will be generated.  First we can create a target controlling how much data to generate:
+
+    ;; Number of rows in the dataset
+    (defres (dataset nrows) 1000000)
+
+To make this a non-trivial example, we'll explore a signal-background problem in which we use known properties of signal and/or background to clean-up a distribution.  Since we're generating the background, we can control the ratio:
+
+    ;; Background contamination (background/(background + signal))
+    (defres background-ratio 0.5)
+    (defres (background nrows)
+      (floor (* (res (dataset nrows))
+                (res background-ratio))))
+    (defres (signal nrows)
+      (- (res (dataset nrows))
+         (res (background nrows))))
+
+Sweeping this from 0 to 1 would go from pure signal to pure background.  We'll use 2-D signal and background data with fields `X` and `Y`, and assume we are interested in the `X` distribution of the signal.  For simplicity, Gaussian distributions will be used for the `X` distribution with a shared mean of 0, which leaves their sigmas as variables:
+
+    ;; X-sigmas
+    (defres (signal x-sigma)
+      1d0)
+    (defres (background x-sigma)
+      3d0)
+
+So that we can attempt to separate signal from background, we will use the following model: `y = a*x + b` where `b` is another gaussian-distributed quantity and `a` is a slope; `a` and `b` are different for signal and background:
+
+    ;; Y slopes and offsets
+    (defres (signal slope)
+      0.2)
+    (defres (signal offset mean)
+      5d0)
+    (defres (signal offset sigma)
+      0.5d0)
+    
+    (defres (background slope)
+      -0.2)
+    (defres (background offset mean)
+      0d0)
+    (defres (background offset sigma)
+      1d0)
+
