@@ -173,9 +173,65 @@ along with a plot
                              :title "Contaminated X Distribution"))
                       :x-title "X"
                       :y-title "Count"))
-             :output (work-path "plots/src/x-hist.jpg")
-             :terminal (jpeg-term))))
+             :output (work-path "plots/src/x-hist.png")
+             :terminal (png-term))))
 
 which looks like this:
 
 ![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/src/x-hist.png)
+
+There are multiple approaches at this point for extracting the signal.  Without knowing about the `Y` behavior, we could try fitting the data with an insightful model:
+
+    ;; Model fitting:
+    
+    (defun model (params x)
+      (destructuring-bind (sigA sigMu sigSigma bacA bacMu bacSigma)
+          params
+        (+ (gaussian (list sigA sigMu sigSigma) x)
+           (gaussian (list bacA bacMu bacSigma) x))))
+    
+    (defres (model fit-results)
+      (let* ((hist (res (src x hist)))
+             (peak (maximum (cdrs (map->alist hist)))))
+        (rest
+         (multiple-value-list
+          (fit (res (src x hist))
+               #'model
+               (list
+                ;; Signal guess parameters
+                (gauss-amp (* 0.5 peak)
+                           1d0)
+                0d0
+                1d0
+                ;; Background guess parameters
+                (gauss-amp (* 0.5 peak)
+                           1d0)
+                0d0
+                3d0))))))
+    (defres (model fit-params)
+      (first (res (model fit-results))))
+    (defres (model fit)
+      (let ((params (res (model fit-params))))
+        (lambda (x)
+          (model params x))))
+    
+    ;; Signal fit
+    (defres (model signal fit-params)
+      (subseq (res (model fit-params))
+              0 3))
+    (defres (model signal fit)
+      (let ((params (res (model signal fit-params))))
+        (lambda (x)
+          (gaussian params x))))
+    
+    ;; Background fit
+    (defres (model background fit-params)
+      (subseq (res (model fit-params))
+              3))
+    (defres (model background fit)
+      (let ((params (res (model background fit-params))))
+        (lambda (x)
+          (gaussian params x))))
+
+along with a plot:
+
