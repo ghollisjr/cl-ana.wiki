@@ -474,3 +474,88 @@ Here a new macro is introduced, `logres-ignore`.  `logres-ignore` tells cl-ana n
 And an example of such a fit:
 
 ![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/y-cut_example_X_0.9900.jpg)
+
+Now there is a question of how tight to perform the cut, and this is where `branchtrans` comes in handy.  We can choose various multiples of the sigma from each slice's fit to use for cutting, and even develop the rest of the analysis using each possibility, picking whichever seems most reasonable at the end of the analysis.  To start we have to define a non-target variable:
+
+    (defparameter *y-cut-nsigmas*
+      (range 0.5 3.5 0.5))
+    ==> (0.5 1.0 1.5 2.0 2.5 3.0 3.5)
+
+We can now create alist maps from `X` to the lower and upper bounds:
+
+    (defres (y-cut lower-bounds)
+      (branch *y-cut-nsigmas*
+              (let ((fit-params (res (y-cut fit-params))))
+    
+                (sort (loop
+                         for key being the hash-keys in fit-params
+                         for fp being the hash-values in fit-params
+                         collecting
+                           (let ((mu (second fp))
+                                 (sigma (third fp)))
+                             (cons (first key)
+                                   (- mu (* (branch)
+                                            sigma)))))
+                      #'<
+                      :key #'car))))
+    
+    (defres (y-cut upper-bounds)
+      (branch *y-cut-nsigmas*
+              (let ((fit-params (res (y-cut fit-params))))
+    
+                (sort (loop
+                         for key being the hash-keys in fit-params
+                         for fp being the hash-values in fit-params
+                         collecting
+                           (let ((mu (second fp))
+                                 (sigma (third fp)))
+                             (cons (first key)
+                                   (+ mu (* (branch)
+                                            sigma)))))
+                      #'<
+                      :key #'car))))
+
+The `branch` operator serves multiple purposes.  Branching calculations work by choosing multiple values from a branch list and executing the same expression for different values of the branch list, collecting the results in a hash-table mapping from the branch value to the result.  This is done in such a way that future transformations in the pipeline don't have to know anything about the branching, meaning that even table definitions can be branched.  When defining a branching calculation, the entire result body must be a call to the `branch` operator, which takes the branch list, branching expression, and an optional test argument for the hash-table used for collecting results.  The test should be able to distinguish the values used for branching.
+
+When branching, referring to a target which is also branching according to the same branch list is referencing the result value for that branch, making it easy to express parallel computations.  The branch-list argument can either be the original branch form or any simultaneously-branching target.  To access the branch value being used, the form `(branch)` can be used.  Alternatively, when nested branching is used one can supply an argument to `branch` specifying the branch list form or a simultaneously-branching target to access the correct branch value.
+
+To smoothen the cut and allow for an entry-level expression, we can create a linear fit to the cut points for each branch value:
+
+    ;; lower fit
+    (defres (y-cut lower-bounds fit-results)
+      (branch (res (y-cut lower-bounds))
+              (rest
+               (multiple-value-list
+                (fit (res (y-cut lower-bounds))
+                     #'polynomial
+                     (list 1d0 1d0))))))
+    (defres (y-cut lower-bounds fit-params)
+      (branch (res (y-cut lower-bounds fit-results))
+              (first (res (y-cut lower-bounds fit-results)))))
+    (defres (y-cut lower-bounds fit)
+      (branch (res (y-cut lower-bounds fit-params))
+              (let ((ps (res (y-cut lower-bounds fit-params))))
+                (lambda (x)
+                  (polynomial ps x)))))
+    (logres-ignore (y-cut lower-bounds fit))
+    
+    ;; upper fit
+    (defres (y-cut upper-bounds fit-results)
+      (branch (res (y-cut upper-bounds))
+              (rest
+               (multiple-value-list
+                (fit (res (y-cut upper-bounds))
+                     #'polynomial
+                     (list 1d0 1d0))))))
+    (defres (y-cut upper-bounds fit-params)
+      (branch (res (y-cut upper-bounds fit-results))
+              (first (res (y-cut upper-bounds fit-results)))))
+    (defres (y-cut upper-bounds fit)
+      (branch (res (y-cut upper-bounds fit-params))
+              (let ((ps (res (y-cut upper-bounds fit-params))))
+                (lambda (x)
+                  (polynomial ps x)))))
+    (logres-ignore (y-cut upper-bounds fit))
+
+We can now make a plot of the cut area along with each chosen cut bounds and their linear fits:
+
