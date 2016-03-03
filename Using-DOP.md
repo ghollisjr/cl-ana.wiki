@@ -304,4 +304,6 @@ which looks like:
 
 ![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/model.png)
 
+At this point it might be useful to view our project graphically.  Due to the number of targets, it is not easy to view on the webpage, so below is a plot of our project without the bootstrapping result targets:
+
 ![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/graph1.png)
