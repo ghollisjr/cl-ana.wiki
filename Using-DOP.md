@@ -303,3 +303,5 @@ along with a plot:
 which looks like:
 
 ![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/model.png)
+
+![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/graph1.png)
