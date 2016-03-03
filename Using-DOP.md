@@ -161,7 +161,16 @@ At this point we can create a histogram of the background-contaminated `X` distr
           hist
         (hins hist (list (field x)))))
 
-along with a plot
+The `dotab` operator takes as arguments
+
+1. The source table
+2. A list of initialization forms with a `let*`-like syntax
+3. A result form
+4. A body to be evaluated once per row in the source table
+
+The initialization forms are evaluated prior to looping over the source table and obey `let*` binding rules so that bindings can refer to each other.  The result form can refer to any initialization bindings as well as other targets, etc.  The body form in this case simply inserts the `X` field into the histogram.
+
+We can also plot this result
 
     (defres (plot (src x hist))
       (draw
@@ -176,7 +185,7 @@ along with a plot
              :output (work-path "plots/src/x-hist.png")
              :terminal (png-term))))
 
-which looks like this:
+which looks like
 
 ![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/src/x-hist.png)
 
@@ -235,3 +244,62 @@ There are multiple approaches at this point for extracting the signal.  Without 
 
 along with a plot:
 
+    ;; Model plot:
+    
+    (defres (plot (model signal background))
+      (let* ((hist (res (src x hist)))
+             (hist-alist (map->alist hist))
+             (xmin (minimum (cars hist-alist)))
+             (xmax (maximum (cars hist-alist)))
+             (ymax (maximum (cdrs hist-alist)))
+             (model (res (model fit)))
+             (signal (res (model signal fit)))
+             (signal-params (res (model signal fit-params)))
+             (background (res (model background fit)))
+             (background-params (res (model background fit-params))))
+        (draw
+         (page (list
+                (plot2d (list
+                         (line hist
+                               :style "boxes"
+                               :fill-density 0d0
+                               :color "red"
+                               :title "Contaminated X Distribution")
+                         (line model
+                               :style "lines"
+                               :color "black"
+                               :line-width 2
+                               :title "Model Signal+Background")
+                         (line signal
+                               :sampling (list :nsamples 1000
+                                               :low xmin
+                                               :high xmax)
+                               :style "lines"
+                               :color "blue"
+                               :line-width 2
+                               :title (format nil
+                                              "Signal (A=~,2e,mu=~,2e,sigma=~,2e)"
+                                              (first signal-params)
+                                              (second signal-params)
+                                              (third signal-params)))
+                         (line background
+                               :sampling (list :nsamples 1000
+                                               :low xmin
+                                               :high xmax)
+                               :style "lines"
+                               :color "green"
+                               :line-width 2
+                               :title (format nil
+                                              "Background (A=~,2e,mu=~,2e,sigma=~,2e)"
+                                              (first background-params)
+                                              (second background-params)
+                                              (third background-params))))
+                        :x-title "X"
+                        :y-title "Count"
+                        :y-range (cons 0 (* 1.2 ymax))))
+               :output (work-path "plots/model.png")
+               :terminal (png-term)))))
+
+which looks like:
+
+![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/model.png)
