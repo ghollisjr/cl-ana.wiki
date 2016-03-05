@@ -145,12 +145,10 @@ With the dataset available, a source table can be created:
     
     ;; Source data
     (defres src
-      (srctab (hdf-opener (work-path "data.h5")
-                          '(("X" . :double)
-                            ("Y" . :double)))
+      (srctab (hdf-chain-opener (list (work-path "data.h5")))
               (res bootstrap)))
 
-The `srctab` operator creates a source table object and takes two arguments: a table opener function and a bootstrap form.  There are various table openers available with cl-ana for working with CSV, HDF5, ntuples and plist tables.  In this case we use the `hdf-opener` which needs to know the source file path and the field names and types formatted in an alist.  Since we've generated the data by hand, we can supply the bootstrap target to the bootstrap argument.  In general, the bootstrap argument is never evaluated but allows you to specify additional dependencies for the source data.
+The `srctab` operator creates a source table object and takes two arguments: a table opener function and a bootstrap form.  There are various table openers available with cl-ana for working with CSV, HDF5, ntuples and plist tables.  In this case we use the `hdf-chain-opener` which needs to know the list of source files and optionally the HDF5 group for the table (default is fine since we used "/table" earlier).  Since we've generated the data by hand, we can supply the bootstrap target to the bootstrap argument.  In general, the bootstrap argument is never evaluated but allows you to specify additional dependencies for the source data.
 
 At this point we can create a histogram of the background-contaminated `X` distribution
 
@@ -483,7 +481,7 @@ Now there is a question of how tight to perform the cut, and this is where `bran
 
 We can now create alist maps from `X` to the lower and upper bounds:
 
-    (defres (y-cut lower-bounds)
+    (defres (branching y-cut lower-bounds)
       (branch (res (branching y-cut-nsigmas))
               (let ((fit-params (res (y-cut fit-params))))
     
@@ -499,7 +497,7 @@ We can now create alist maps from `X` to the lower and upper bounds:
                       #'<
                       :key #'car))))
     
-    (defres (y-cut upper-bounds)
+    (defres (branching y-cut upper-bounds)
       (branch (res (branching y-cut-nsigmas))
               (let ((fit-params (res (y-cut fit-params))))
     
@@ -522,48 +520,48 @@ When branching, referring to a target which is also branching according to the s
 To smoothen the cut and allow for an entry-level expression, we can create a linear fit to the cut points for each branch value:
 
     ;; lower fit
-    (defres (y-cut lower-bounds fit-results)
+    (defres (branching y-cut lower-bounds fit-results)
       (branch (res (branching y-cut-nsigmas))
               (rest
                (multiple-value-list
-                (fit (res (y-cut lower-bounds))
+                (fit (res (branching y-cut lower-bounds))
                      #'polynomial
                      (list 1d0 1d0))))))
-    (defres (y-cut lower-bounds fit-params)
+    (defres (branching y-cut lower-bounds fit-params)
       (branch (res (branching y-cut-nsigmas))
-              (first (res (y-cut lower-bounds fit-results)))))
-    (defres (y-cut lower-bounds fit)
+              (first (res (branching y-cut lower-bounds fit-results)))))
+    (defres (branching y-cut lower-bounds fit)
       (branch (res (branching y-cut-nsigmas))
-              (let ((ps (res (y-cut lower-bounds fit-params))))
+              (let ((ps (res (branching y-cut lower-bounds fit-params))))
                 (lambda (x)
                   (polynomial ps x)))))
-    (logres-ignore (y-cut lower-bounds fit))
+    (logres-ignore (branching y-cut lower-bounds fit))
     
     ;; upper fit
-    (defres (y-cut upper-bounds fit-results)
+    (defres (branching y-cut upper-bounds fit-results)
       (branch (res (branching y-cut-nsigmas))
               (rest
                (multiple-value-list
-                (fit (res (y-cut upper-bounds))
+                (fit (res (branching y-cut upper-bounds))
                      #'polynomial
                      (list 1d0 1d0))))))
-    (defres (y-cut upper-bounds fit-params)
+    (defres (branching y-cut upper-bounds fit-params)
       (branch (res (branching y-cut-nsigmas))
-              (first (res (y-cut upper-bounds fit-results)))))
-    (defres (y-cut upper-bounds fit)
+              (first (res (branching y-cut upper-bounds fit-results)))))
+    (defres (branching y-cut upper-bounds fit)
       (branch (res (branching y-cut-nsigmas))
-              (let ((ps (res (y-cut upper-bounds fit-params))))
+              (let ((ps (res (branching y-cut upper-bounds fit-params))))
                 (lambda (x)
                   (polynomial ps x)))))
-    (logres-ignore (y-cut upper-bounds fit))
+    (logres-ignore (branching y-cut upper-bounds fit))
 
 We can now make a plot of the cut area along with each chosen cut bounds and their linear fits:
 
     (defres (plot (y-cut branching))
-      (let* ((lower-bounds (res (y-cut lower-bounds)))
-             (upper-bounds (res (y-cut upper-bounds)))
-             (lower-fit (res (y-cut lower-bounds fit)))
-             (upper-fit (res (y-cut upper-bounds fit)))
+      (let* ((lower-bounds (res (branching y-cut lower-bounds)))
+             (upper-bounds (res (branching y-cut upper-bounds)))
+             (lower-fit (res (branching y-cut lower-bounds fit)))
+             (upper-fit (res (branching y-cut upper-bounds fit)))
              (x-range (res (y-cut x-range)))
              (y-range (res (y-cut y-range)))
              (hist (res (src x-y hist)))
@@ -679,10 +677,10 @@ which looks like
 At this point we can create cutting functions, filtered tables, and `X` histograms, all still branching on the nsigma cut:
 
     ;; Cut function:
-    (defres y-cut
+    (defres (branching y-cut)
       (branch (res (branching y-cut-nsigmas))
-              (let ((lower-fit (res (y-cut lower-bounds fit)))
-                    (upper-fit (res (y-cut upper-bounds fit))))
+              (let ((lower-fit (res (branching y-cut lower-bounds fit)))
+                    (upper-fit (res (branching y-cut upper-bounds fit))))
                 (lambda (x y)
                   (and (<= (car (res (y-cut x-range)))
                            x
@@ -690,29 +688,31 @@ At this point we can create cutting functions, filtered tables, and `X` histogra
                        (<= (funcall lower-fit x)
                            y
                            (funcall upper-fit x)))))))
-    (logres-ignore y-cut)
+    (logres-ignore (branching y-cut))
     
     ;; y-cut table
-    (defres (src y-cut)
+    (defres (branching src y-cut)
       (branch (res (branching y-cut-nsigmas))
               (ltab (res src)
                   ()
-                (when (funcall (res y-cut)
+                (when (funcall (res (branching y-cut))
                                (field x)
                                (field y))
                   (push-fields)))))
     
-    (defres (src y-cut x hist)
+    (defres (branching src y-cut x hist)
       (branch (res (branching y-cut-nsigmas))
-              (dotab (res (src y-cut))
+              (dotab (res (branching src y-cut))
                   ((hist (make-shist '((:name "X" :low -9d0 :high 9d0 :nbins 100)))))
                   hist
                 (hins hist (list (field x))))))
 
+This introduces the `ltab` operator which defines a _logical table_.  Logical tables exist only as a language construct and are ultimately removed by `tabletrans` so that they carry no overhead at runtime, but are very convenient for specifying subsets and occasionally supersets of a dataset.  `ltab` takes as arguments the source table, `let*`-like initialization bindings like `dotab`, and a loop body.  Inside the loop body the operator `(push-fields)` specifies where the logical table should copy its fields from the source table.
+
 We can now plot the various cut histograms to see what effect there is:
 
     (defres (plot (y-cut x hist branching normalized))
-      (let* ((hists (res (src y-cut x hist)))
+      (let* ((hists (res (branching src y-cut x hist)))
              (x-range (res (y-cut x-range)))
              ;; Peak normalization for shape comparison
              (peaks
@@ -775,3 +775,7 @@ We can now plot the various cut histograms to see what effect there is:
 which yields
 
 ![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/X-hist-y-cut-branching.jpg)
+
+As shown in the plot, the shape of the `X` distribution is not strongly affected by the difference between 1, 2 and 3 sigmas around the Gaussian peak, which means that in principle we could investigate even wider cuts and attempt to optimize our cuts further to minimize the affects of lost-signal-corrections alluded to above.  For the sake of this example however, we can limit ourselves to choosing the 3-sigma cut and select this as our final `Y`-cut:
+
+(needs work)
