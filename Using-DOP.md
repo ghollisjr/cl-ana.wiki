@@ -477,14 +477,14 @@ And an example of such a fit:
 
 Now there is a question of how tight to perform the cut, and this is where `branchtrans` comes in handy.  We can choose various multiples of the sigma from each slice's fit to use for cutting, and even develop the rest of the analysis using each possibility, picking whichever seems most reasonable at the end of the analysis.  To start we have to define a non-target variable:
 
-    (defparameter *y-cut-nsigmas*
-      (range 0.5 3.5 0.5))
-    ==> (0.5 1.0 1.5 2.0 2.5 3.0 3.5)
+    (defres (branching y-cut-nsigmas)
+      (branch (range 1 3 1)))
+    ==> (1 2 3)
 
 We can now create alist maps from `X` to the lower and upper bounds:
 
     (defres (y-cut lower-bounds)
-      (branch *y-cut-nsigmas*
+      (branch (res (branching y-cut-nsigmas))
               (let ((fit-params (res (y-cut fit-params))))
     
                 (sort (loop
@@ -500,7 +500,7 @@ We can now create alist maps from `X` to the lower and upper bounds:
                       :key #'car))))
     
     (defres (y-cut upper-bounds)
-      (branch (res (y-cut lower-bounds))
+      (branch (res (branching y-cut-nsigmas))
               (let ((fit-params (res (y-cut fit-params))))
     
                 (sort (loop
@@ -523,17 +523,17 @@ To smoothen the cut and allow for an entry-level expression, we can create a lin
 
     ;; lower fit
     (defres (y-cut lower-bounds fit-results)
-      (branch (res (y-cut lower-bounds))
+      (branch (res (branching y-cut-nsigmas))
               (rest
                (multiple-value-list
                 (fit (res (y-cut lower-bounds))
                      #'polynomial
                      (list 1d0 1d0))))))
     (defres (y-cut lower-bounds fit-params)
-      (branch (res (y-cut lower-bounds fit-results))
+      (branch (res (branching y-cut-nsigmas))
               (first (res (y-cut lower-bounds fit-results)))))
     (defres (y-cut lower-bounds fit)
-      (branch (res (y-cut lower-bounds fit-params))
+      (branch (res (branching y-cut-nsigmas))
               (let ((ps (res (y-cut lower-bounds fit-params))))
                 (lambda (x)
                   (polynomial ps x)))))
@@ -541,17 +541,17 @@ To smoothen the cut and allow for an entry-level expression, we can create a lin
     
     ;; upper fit
     (defres (y-cut upper-bounds fit-results)
-      (branch (res (y-cut upper-bounds))
+      (branch (res (branching y-cut-nsigmas))
               (rest
                (multiple-value-list
                 (fit (res (y-cut upper-bounds))
                      #'polynomial
                      (list 1d0 1d0))))))
     (defres (y-cut upper-bounds fit-params)
-      (branch (res (y-cut upper-bounds fit-results))
+      (branch (res (branching y-cut-nsigmas))
               (first (res (y-cut upper-bounds fit-results)))))
     (defres (y-cut upper-bounds fit)
-      (branch (res (y-cut upper-bounds fit-params))
+      (branch (res (branching y-cut-nsigmas))
               (let ((ps (res (y-cut upper-bounds fit-params))))
                 (lambda (x)
                   (polynomial ps x)))))
@@ -680,7 +680,7 @@ At this point we can create cutting functions, filtered tables, and `X` histogra
 
     ;; Cut function:
     (defres y-cut
-      (branch (res (y-cut lower-bounds fit))
+      (branch (res (branching y-cut-nsigmas))
               (let ((lower-fit (res (y-cut lower-bounds fit)))
                     (upper-fit (res (y-cut upper-bounds fit))))
                 (lambda (x y)
@@ -691,10 +691,10 @@ At this point we can create cutting functions, filtered tables, and `X` histogra
                            y
                            (funcall upper-fit x)))))))
     (logres-ignore y-cut)
-
+    
     ;; y-cut table
     (defres (src y-cut)
-      (branch (res y-cut)
+      (branch (res (branching y-cut-nsigmas))
               (ltab (res src)
                   ()
                 (when (funcall (res y-cut)
@@ -703,7 +703,7 @@ At this point we can create cutting functions, filtered tables, and `X` histogra
                   (push-fields)))))
     
     (defres (src y-cut x hist)
-      (branch (res (src y-cut))
+      (branch (res (branching y-cut-nsigmas))
               (dotab (res (src y-cut))
                   ((hist (make-shist '((:name "X" :low -9d0 :high 9d0 :nbins 100)))))
                   hist
