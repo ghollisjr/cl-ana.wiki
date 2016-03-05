@@ -711,4 +711,67 @@ At this point we can create cutting functions, filtered tables, and `X` histogra
 
 We can now plot the various cut histograms to see what effect there is:
 
-(needs work)
+    (defres (plot (y-cut x hist branching normalized))
+      (let* ((hists (res (src y-cut x hist)))
+             (x-range (res (y-cut x-range)))
+             ;; Peak normalization for shape comparison
+             (peaks
+              (loop
+                 for nsigmas being the hash-keys in hists
+                 for h being the hash-values in hists
+                 collecting (let* ((alist (map->alist h))
+                                   (peak (maximum (cdrs alist))))
+                              (cons nsigmas
+                                    peak))))
+             (fact-alist (mapcar (lambda (cons)
+                                   (cons (car cons)
+                                         (/ (cdr cons))))
+                                 peaks))
+             (factors (map->hash-table fact-alist 'equal)))
+        (draw
+         (page (list
+                (plot2d (append
+                         (list
+                          ;; X fit-range bounds
+                          (line (list (cons (car x-range) 0)
+                                      (cons (car x-range) 1e9))
+                                :title "X fit-range"
+                                :style "lines"
+                                :color "black")
+                          (line (list (cons (cdr x-range) 0)
+                                      (cons (cdr x-range) 1e9))
+                                :title ""
+                                :style "lines"
+                                :color "black"))
+                         (loop
+                            for nsigmas being the hash-keys in hists
+                            for hist being the hash-values in hists
+                            for point-type from 1
+                            for color
+                            in (list "blue" "green" "red"
+                                     ;; some extras in case we try more values
+                                     "orange" "purple" "yellow" "brown")
+                            collecting
+                              (line (* (gethash nsigmas factors)
+                                       hist)
+                                    :color color
+                                    :point-type point-type
+                                    :point-size 2
+                                    :title (format nil "X Distribution (nsigma=~a)"
+                                                   nsigmas)
+                                    :style "points")))
+                        :title "Comparison of Y-cut effects on X distribution"
+                        :legend (legend :front-p t
+                                        :location (cons :right :top)
+                                        :box t
+                                        :width-inc 0.5)
+                        :x-title "X"
+                        :x-range (cons "*" "*")
+                        :y-title "Peak-Normalized Count"
+                        :y-range (cons 0 1.3)))
+               :output (work-path "plots/X-hist-y-cut-branching.jpg")
+               :terminal (jpeg-term)))))
+
+which yields
+
+![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/X-hist-y-cut-branching.jpg)
