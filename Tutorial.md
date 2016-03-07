@@ -7,7 +7,7 @@ Throughout the tutorial I use`this formatting for code`.  Also, if I write an ex
 
 * [Installation](http://github.com/ghollisjr/cl-ana/wiki/Installation)
 
-Lower-level cl-ana:
+### Lower-level cl-ana:
 
 * [Tables](http://github.com/ghollisjr/cl-ana/wiki/Tables)
 * [Histograms](http://github.com/ghollisjr/cl-ana/wiki/Histograms)
@@ -15,7 +15,7 @@ Lower-level cl-ana:
 * [Plotting](http://github.com/ghollisjr/cl-ana/wiki/Plotting)
 * [Generic Math](http://github.com/ghollisjr/cl-ana/wiki/Generic-Math)
 
-Higher-level cl-ana:
+### Higher-level cl-ana:
 
 * [Introduction to Dependency-Oriented Programming](http://github.com/ghollisjr/cl-ana/wiki/Dependency-Oriented-Programming)
 * [Using DOP with cl-ana](http://github.com/ghollisjr/cl-ana/wiki/Using-DOP)
