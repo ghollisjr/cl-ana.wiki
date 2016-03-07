@@ -308,11 +308,11 @@ along with a plot:
 
 which looks like:
 
-![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/model.png)
+![Model Signal Extraction](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/model.png)
 
 As can be seen, fitting with a model does a fairly good job of extracting the distribution due to the simplicity of the dataset and our knowledge of its behavior.  At this point it might be useful to view our project graphically.  Due to the number of targets, it is not easy to view on the webpage, so below is a plot of our project without the bootstrapping result targets:
 
-![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/graph1.png)
+![Project Graph 1](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/graph1.png)
 
 ## Cut on Y
 
@@ -341,7 +341,7 @@ If there were more dimensions to the data, or if the error in the model fit is i
 
 where the plot looks like
 
-![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/src/x-y-hist.jpg)
+![Contaminated X-Y Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/src/x-y-hist.jpg)
 
 (Here a JPEG image was used instead of PNG due to colorboxes not being plotted correctly in PNG terminals on some systems.)  Assuming we are aware of the difference in `Y`-`X` slopes between signal and background, this plot allows us to recognize the upper part of the distribution as signal and the rest as background, although there is a shared region where it is still impossible to distinguish signal from background.  Assuming we would be able to correct for lost signal later, we could remove background contamination by selecting events around what appears to be the signal distribution by fitting `X`-slices of the distribution.  We get the `X`-slices by
 
@@ -471,7 +471,7 @@ Here a new macro is introduced, `logres-ignore`.  `logres-ignore` tells cl-ana n
 
 And an example of such a fit:
 
-![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/y-cut_example_X_0.9900.jpg)
+![Y-cut Slice Example](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/y-cut_example_X_0.9900.jpg)
 
 Now there is a question of how tight to perform the cut, and this is where `branchtrans` comes in handy.  We can choose various multiples of the sigma from each slice's fit to use for cutting, and even develop the rest of the analysis using each possibility, picking whichever seems most reasonable at the end of the analysis.  To start we have to define a non-target variable:
 
@@ -672,7 +672,7 @@ We can now make a plot of the cut area along with each chosen cut bounds and the
 
 which looks like
 
-![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/branching-cuts.jpg)
+![Branching Y-cuts](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/branching-cuts.jpg)
 
 At this point we can create cutting functions, filtered tables, and `X` histograms, all still branching on the nsigma cut:
 
@@ -774,7 +774,7 @@ We can now plot the various cut histograms to see what effect there is:
 
 which yields
 
-![Contaminated X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/X-hist-y-cut-branching.jpg)
+![Branching Cleaned X Distribution](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/X-hist-y-cut-branching.jpg)
 
 As shown in the plot, the shape of the `X` distribution is not strongly affected by the difference between 1, 2 and 3 sigmas around the Gaussian peak, which means that in principle we could investigate even wider cuts and attempt to optimize our cuts further to minimize the affects of lost-signal-corrections alluded to above.  For the sake of this example however, we can limit ourselves to choosing the 3-sigma cut and select this as our final `Y`-cut:
 
