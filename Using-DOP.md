@@ -7,6 +7,8 @@ For ease of use, this example will use the `:cl-ana` package:
     (require 'cl-ana)
     (in-package :cl-ana)
 
+(If your Lisp implementation needs additional settings to load cl-ana, then by all means use them instead of `(require 'cl-ana)` above; this is how it works with properly configured SBCL.)
+
 All DOP code belongs to a _project_.  Each project is defined by the `defproject` macro:
 
     (defproject large-example "/home/user/dop-large-example/logged-results"
