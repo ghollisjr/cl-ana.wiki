@@ -1,4 +1,4 @@
-DOP with cl-ana is especially useful when working on large projects; my personal use case has been particle physics data analysis, which requires both large datasets and large numbers of intermediate results for quality control and exploration of methods and data selection for obtaining final results.  I've modelled the following problem on my personal experiences so that the advantages and potential disadvantages of DOP as I see them can be best displayed.
+DOP with cl-ana is especially useful when working on large projects; my personal use case has been particle physics data analysis, which requires both large datasets and large numbers of intermediate results for quality control and exploration of methods and data selection.  I've modelled the following problem on my personal experiences so that the advantages and potential disadvantages of DOP as I see them can be best displayed.
 
 # Setting Up DOP
 
