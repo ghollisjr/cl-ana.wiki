@@ -15,4 +15,4 @@ This wiki serves as the tutorial/user's manual & guide.
 
 # Installation and tutorial/user's guide
 
-To continue on to installation, the tutorial & users guide: click [tutorial](https://github.com/ghollisjr/cl-ana/wiki/Tutorial).
+To continue on to installation and the tutorial & users guide: click [tutorial](https://github.com/ghollisjr/cl-ana/wiki/Tutorial).
