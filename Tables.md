@@ -283,6 +283,6 @@ In the case of typed-tables, if you want to extend typed-table your job is sligh
 
 # Better way to use tables
 
-The usage of tables with cl-ana above is more or less the same as how you would do it in any other language.  However: makeres combined with makeres-macro and makeres-table (all included with cl-ana) provide a more declarative, dependency oriented way to do data analysis with tabular data.  They allow for results from processing tables to be specified individually, yet are computed via a minimal number of passes over all source datasets.  Combined with logres they provide a session-style data analysis environment, with result versioning (load and store) and automatic dependency management in response to changes in parameters or definitions of result targets.
+The usage of tables with cl-ana above is more or less the same as how you would do it in any other language.  However: cl-ana's [Dependency-Oriented Programming (DOP)](https://github.com/ghollisjr/cl-ana/wiki/Dependency-Oriented-Programming) provides a more declarative, dependency oriented way to do data analysis with tabular data.  It allows for results from processing tables to be specified individually, yet computed via a minimal number of passes over all source datasets.  DOP provides a session-style data analysis environment, with result versioning (load and store) and automatic dependency management in response to changes in parameters or definitions of result targets.
 
 [Next: Histograms](http://github.com/ghollisjr/cl-ana/wiki/Histograms)
