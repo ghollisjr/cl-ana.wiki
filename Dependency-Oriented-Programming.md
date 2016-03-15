@@ -128,4 +128,4 @@ Full working code for this example is:
 
 The following pages dive into the practical details of using DOP with cl-ana in addition to explaining the basics of modifying the transformation pipeline to extend Lisp in ways that are extremely difficult with traditional/established use of macros.
 
-[Next: Using DOP](https://github.com/ghollisjr/cl-ana/wiki/UsingDOP)
+[Next: Using DOP](https://github.com/ghollisjr/cl-ana/wiki/Using-DOP)
