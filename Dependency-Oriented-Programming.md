@@ -1,6 +1,6 @@
 Dependency-Oriented Programming (DOP) is the best term I could come up with for a style of programming in which programs are described via recipes for targets and their interdependencies as opposed to explicitly writing an algorithm either procedurally or functionally.  GNU Make is an excellent example of DOP, as are some aspects of spreadsheets.  DOP is well-suited for many programming tasks I've personally run into, from program compilation to data analysis.
 
-cl-ana offers the unique extension to commonly-available DOP-like tools by allowing the user direct access to a recipe pre-processor which runs the raw target recipes through a pipeline of transformations, with the resulting table of target recipes being "solved" by a standard dependency-solving algorithm.  The user can define and insert arbitrary transformations into this pipeline, relieving the user from the task of resolving dependencies entirely by taking advantage of the common dependency-solving algorithm.
+cl-ana offers the unique extension to commonly-available DOP tools by allowing the user direct access to a recipe pre-processor which runs the raw target recipes through a pipeline of transformations, with the resulting table of target recipes being "solved" by a standard dependency-solving algorithm.  The user can define and insert arbitrary transformations into this pipeline, relieving the user from the task of resolving dependencies entirely by taking advantage of the common dependency-solving algorithm.
 
 The workflow for using DOP with cl-ana looks like this:
 
