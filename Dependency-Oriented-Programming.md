@@ -9,7 +9,7 @@ The workflow for using DOP with cl-ana looks like this:
 3. Edit recipes for debugging or improvement
 4. Re-generate results with `makeres-propogate!` and `makeres`
 
-cl-ana's DOP functionality automatically supports result logging, which means that you can exit Lisp and reload results at a later time to pick-up work wherever you left off.  Snapshots of a target can be saved so that, if version control is used for code as well, a kind of version control system for entire projects is available to the user.
+cl-ana's DOP functionality automatically supports result logging, which means that you can exit Lisp and reload results at a later time to pick-up work wherever you left off.  Snapshots of a project can be saved so that, if version control is used for code as well, a kind of version control system for entire projects is available to the user.
 
 To help understand what all this means in practice, we start with a simple example.  (The initialization code for using DOP will be provided in the full code for this example.)  Say there is a list of data we take as input, called `A`.  We can define this list like this:
 
