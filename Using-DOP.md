@@ -312,7 +312,7 @@ which looks like:
 
 ![Model Signal Extraction](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/model.png)
 
-As can be seen, fitting with a model does a fairly good job of extracting the distribution due to the simplicity of the dataset and our knowledge of its behavior.  At this point it might be useful to view our project graphically.  Due to the number of targets, it is not easy to view on the webpage, so below is a plot of our project without the bootstrapping result targets:
+As can be seen, fitting with a model does a fairly good job of extracting the distribution due to the simplicity of the dataset and our knowledge of its behavior.  At this point it might be useful to view our project graphically using the `project-graph->png` function defined earlier.  Due to the number of targets, it is not easy to view on the webpage, so below is a plot of our project without the bootstrapping result targets:
 
 ![Project Graph 1](https://github.com/ghollisjr/cl-ana/blob/master/wiki/dop-large-example/plots/graph1.png)
 
