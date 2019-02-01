@@ -10,7 +10,9 @@ generic-math is used as the framework for tensor, error-propogation, quantity, a
 
 # Tensors
 
-Tensors as used in this project are not exactly the same thing as tensors from math/physics.  There is no necessity to talk about covariant/contravariant indices, etc.  However: These can be enforced by the user, and the tensor library tries to make this easy to understand and use.  The main idea behind tensors in this library is to provide a way to use nested sequences as if they are multidimensional arrays.  Out of the box, Lisp provides multidimensional arrays, but these are not conveniently used or accessed as if they were simply arrays that contain arrays, and I found in my own experience that this kind of nested array structure would be useful quite often.  There are two ways to create tensor objects:
+Tensors as used in this project are not exactly the same thing as tensors from math/physics.  There is no necessity to talk about covariant/contravariant indices, etc.  However: These can be enforced by the user, and the tensor library tries to make this easy to understand and use.  The main idea behind tensors in this library is to provide a way to use nested sequences as if they are multidimensional arrays.  Out of the box, Lisp provides multidimensional arrays, but these are not conveniently used or accessed as if they were simply arrays that contain arrays, and I found in my own experience that this kind of nested array structure would be useful quite often.  On top of that, I found it useful to not have to care what type of sequence was being nested to emulate a multidimensional array, so I made the library based on nested sequences rather than a specific underlying type like lists or vectors.
+
+There are two ways to create tensor objects:
 
 1. Use Lisp sequences/nested sequences directly, i.e. `'((1 2) (3 4))` is a 4x4 tensor.
 2. Use `make-tensor` to automatically create the sequence/nested sequence.
