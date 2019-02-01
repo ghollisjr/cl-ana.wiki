@@ -44,7 +44,7 @@ At this point, we may wish to call it a day and continue working later.  With pr
     (load-project)
     (makeres)
 
-and the above results would be read from disk.  For the sake of the example, suppose we wanted the square-root of each element of `A`:
+and the above results would ready to be accessed from disk via `res`.  For the sake of the example, suppose we wanted the square-root of each element of `A`:
 
     (defres (sqrt A)
       (sqrt A))
