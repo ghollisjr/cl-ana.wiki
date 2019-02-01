@@ -90,4 +90,4 @@ This example is made trivial by the lorentz sublibrary, but one special note is 
 
 How awesome would it be to have algebraic manipulation?  And once you define algebraic types/operations you automatically get to use the tensor library with them.  I don't have much experience with writing computer algebra systems, but the guys over at [maxima](http://maxima.sourceforge.net/) do, so I may try to borrow some of their code (it's GPL too).
 
-[https://github.com/ghollisjr/cl-ana/wiki/Dependency-Oriented-Programming](Next: Dependency Oriented Programming)
+[Next: Dependency Oriented Programming](https://github.com/ghollisjr/cl-ana/wiki/Dependency-Oriented-Programming)
