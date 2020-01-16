@@ -61,7 +61,7 @@ A page is generated from the `page` function, which takes a list of plots and ke
 
 A plot2d (2-d only plots) is generated from the `plot2d` function, which takes a list of lines and keyword arguments corresponding to the initargs for a plot2d object.
 
-A line is generated from the `line` generic function which takes an object and generates an appropriate line object from this in addition to keyword arguments which are different for each type of object given (which corresponds to the type of line created).  Additionally it is possible to quickly create a list of line objects using the `lines` function which applies `line` to each object, optionally taking a list of the object followed by keyword options for each object (explained further below).
+A line is generated from the `line` generic function which takes an object and generates an appropriate line object from this in addition to keyword arguments which are different for each type of object given (which corresponds to the type of line created).
 
 There is a single function for creating plots: `draw`.  `draw` takes as its first argument an object to draw, but has different keyword options as the remaining arguments which depend on what type of object you have given it.  The specific variants are:
 
