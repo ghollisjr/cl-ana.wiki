@@ -21,12 +21,13 @@ Any function which takes a floating point argument and returns a real value can 
 
 Or alongside its sister:
 
-    (draw (plot2d (lines #'sin #'cos)))
+    (draw (plot2d (list (line #'sin)
+                        (line #'cos))))
 
-The `lines` function is used for conveniently generating a list of line objects.  Maybe we add some titles:
+Maybe we add some titles:
 
-    (draw (plot2d (lines (list #'sin :title "sine")
-                         (list #'cos :title "cosine"))))
+    (draw (plot2d (list (line #'sin :title "sine")
+                        (line #'cos :title "cosine"))))
 
 Or on separate plots inside a single page:
 
