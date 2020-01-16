@@ -153,7 +153,7 @@ The arguments to `legend` are mostly taken directly from the [gnuplot manual pag
 
 # Terminal types and rendering images of plots
 
-Choosing which terminal type a page should use is done via the `:terminal` initarg; the default terminal type used is `wxt`.  Setting the output is done via the `:output` initarg; this is used for e.g. the path to the output file for postscript and PNG filess.
+Choosing which terminal type a page should use is done via the `:terminal` initarg; the default terminal type used is `qt`.  Setting the output is done via the `:output` initarg; this is used for e.g. the path to the output file for postscript and PNG filess.
 
 ## PNG terminal
 
