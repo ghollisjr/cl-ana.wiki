@@ -1,6 +1,6 @@
 # Welcome to cl-ana!
 
-cl-ana is a Free (GPL) Common Lisp library for data analysis designed to be easy to understand, extend, and use in full or in part, while doing so in a Lispy way.  Its primary use so far has been analyzing particle accelerator data, so there is a strong bias towards supporting larger (i.e. not fitting in memory) datasets (I work with ~150 GB on a regular basis).
+cl-ana is a Free (GPL) Common Lisp library for data analysis designed to be easy to understand, extend, and use in full or in part, while doing so in a Lispy way.  Its primary use so far has been analyzing particle accelerator data, so there is a strong bias towards supporting larger (i.e. not fitting in memory) datasets (I work with ~10 TB on a regular basis).
 
 This wiki serves as the tutorial/user's manual & guide.
 
