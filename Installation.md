@@ -8,6 +8,8 @@ If you're on GNU/Linux, chances are SBCL will do fine; I use it for my own data 
 
 ### Short version: Use quicklisp
 
+NOTE: As of now (2021-10-16), the CFFI groveler does not correctly compile HDF5 (1.12.1) related files with at least one version of GCC (11.1.0).  Due to this, if you use new versions of GCC and/or HDF5, you might need to use the "newcffi" branch of cl-ana along with my fork of [CFFI](http://github.com/ghollisjr/cffi) until upstream accepts my pull request or fixes this on their own.
+
 First install the following:
 
 * [quicklisp](http://www.quicklisp.org/beta/)
